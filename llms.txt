@@ -2,7 +2,16 @@
 
 > Final-year B.Tech student in Production and Industrial Engineering at IIT Delhi (graduating May 2027), New Delhi, India. Builds software across tooling, ML and systems. Open to 2027 new-grad engineering roles. Contact: vaibhavsinghiitd28@gmail.com
 
-Full text: https://vaibhav11123.github.io/llms-full.txt
+Last updated: 29 Nov 2026. Full text: https://vaibhav11123.github.io/llms-full.txt
+
+## Experience
+
+- Anthropic Claude Student Ambassador (Feb to Sep 2026) and founder, Claude Builder Club, IIT Delhi (2026 to present): about 3,000 registered members; hackathon with 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes.
+- EY GDS, AI and Automation Intern, May to Jul 2026: three-agent retrieval system over 35+ COBOL programs; confidence about 0.5 to above 0.75 across 200+ RAGAS queries. Pre-placement offer received.
+- HCLTech, Systems Engineering Intern, Oct to Dec 2025: incident diagnosis, Linux monitoring, automated checks.
+- Searchlook, Software Engineering Intern, Aug to Sep 2025: MongoDB ingestion with idempotent writes; benchmark job completion 75% to 95%.
+- Hublet ALPS, founder and Lead ML Engineer, Apr to Dec 2025: rent prediction across 15 cities (about 0.80 R2); 10 signed letters of intent and INR 250,000 in institutional funding.
+- SINC IIT Delhi, Co-Overall Coordinator, Jun 2026 to present.
 
 ## Projects
 
@@ -17,6 +26,7 @@ Product and backend engineering, applied AI and agent systems, reliability and d
 ## Writing and community
 
 - [A Machine Does Not Contain Its Future](https://vaibhav11123.github.io/a-machine-does-not-contain-its-future/): essay on hindsight and reading AI capability.
+- [Quoted in Storyboard18](https://www.storyboard18.com/how-it-works/human-intelligence-is-indispensable-indias-tech-graduates-chase-ai-beyond-traditional-it-ws-l-91657.htm) (press, Mar 10, 2026): spoke to him about AI careers and his selection as an Anthropic student ambassador.
 - [Claude Builder Club write-up](https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1): started the club at IIT Delhi; first session drew 500 people; now more than 3,000 members.
 
 ## Optional
