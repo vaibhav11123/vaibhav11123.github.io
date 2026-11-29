@@ -10,7 +10,7 @@ Last updated: 29 Nov 2026. Full text: https://vaibhav11123.github.io/llms-full.t
 - EY GDS, AI and Automation Intern, May to Jul 2026: three-agent retrieval system over 35+ COBOL programs; confidence about 0.5 to above 0.75 across 200+ RAGAS queries. Pre-placement offer received.
 - HCLTech, Systems Engineering Intern, Oct to Dec 2025: incident diagnosis, Linux monitoring, automated checks.
 - Searchlook, Software Engineering Intern, Aug to Sep 2025: MongoDB ingestion with idempotent writes; benchmark job completion 75% to 95%.
-- Hublet ALPS, founder and Lead ML Engineer, Apr to Dec 2025: rent prediction across 15 cities (about 0.80 R2); 10 signed letters of intent and INR 250,000 in institutional funding.
+- Hublet ALPS, founder and Lead ML Engineer, Apr to Dec 2025: rent prediction across 15 cities (about 0.80 R2); 10 signed letters of intent and INR 250,000 in institutional funding. MVP demo video: https://www.loom.com/share/9c5d70eff4584a2493255358ab097313
 - SINC IIT Delhi, Co-Overall Coordinator, Jun 2026 to present.
 
 ## Projects
