@@ -243,6 +243,7 @@ h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 .also .co a{text-decoration:none}
 .also .co a:hover{text-decoration:underline;text-underline-offset:3px}
 .also .role{color:var(--muted);font-size:14.5px;margin-left:8px}
+.also .rl{display:block;font-size:13px;color:var(--faint);margin:2px 0 0 8px}
 .also .d{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:var(--faint);white-space:nowrap}
 
 /* writing */
@@ -310,7 +311,7 @@ html[data-view=agent] .agent-url::before{content:" "}
   <main class="human-only">
     <div class="hero enter">
       <h1>vaibhav singh</h1>
-      <p>i'm a final-year engineering student at <a href="https://commons.wikimedia.org/wiki/Campaign:GLAM_IIT_Delhi_Photography_Contest" style="text-underline-offset:3px">iit delhi</a>. i love building things.</p>
+      <p>i'm a final-year engineering student at <a href="https://commons.wikimedia.org/wiki/Campaign:GLAM_IIT_Delhi_Photography_Contest" style="text-underline-offset:3px">iit delhi</a>. i build ml systems and developer tools, and put them in front of real users.</p>
       <p>earlier this year i started the <a href="https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1" style="text-underline-offset:3px">claude builder club</a> on campus. the first session drew 500 people; it's grown to more than 3,000 members since.</p>
       <p>sometimes i write, on <a href="/a-machine-does-not-contain-its-future/" style="text-underline-offset:3px">my blog</a>. philosophy plus tech, mostly.</p>
       <div class="contact">
@@ -328,6 +329,18 @@ html[data-view=agent] .agent-url::before{content:" "}
     </div>
 
     <section class="enter">
+      <div class="label">work</div>
+      <ol class="also" style="margin-top:12px">
+        <li class="row"><span><span class="co"><a href="https://claude.com/programs/campus">anthropic</a> · <a href="https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1">claude builder club</a></span><span class="role"><span class="rl">founder · claude student ambassador (ambassador feb – sep 2026; club ongoing)</span>became anthropic's first claude student ambassador in asia and founded iit delhi's claude builder club, now about 3,000 registered members. co-organised a 300+ participant hackathon with 83 submissions and inr 2.15 lakh+ in prizes.</span></span><span class="d">2026 –</span></li>
+        <li class="row"><span><span class="co"><a href="https://www.ey.com/en_in/careers/global-delivery-services">ey gds</a></span><span class="role"><span class="rl">ai &amp; automation intern</span>built a multi-agent retrieval system for 35+ legacy cobol programs. resolved five failure modes, raising the internal retrieval-confidence score from about 0.5 to above 0.75 across 200+ ragas-evaluated queries. pre-placement offer received.</span></span><span class="d">may – jul 2026</span></li>
+        <li class="row"><span><span class="co"><a href="https://www.hcltech.com/about-us">hcltech</a></span><span class="role"><span class="rl">systems engineering intern</span>worked on infrastructure incident diagnosis, linux monitoring and automation of recurring operational checks.</span></span><span class="d">oct – dec 2025</span></li>
+        <li class="row"><span><span class="co"><a href="https://linkedin.com/company/searchlook">searchlook</a></span><span class="role"><span class="rl">software engineering intern · distributed systems</span>built a mongodb-backed ingestion pipeline with idempotent writes. benchmarked job completion rose from 75% to 95% and ingestion throughput by 40%.</span></span><span class="d">aug – sep 2025</span></li>
+        <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/Hublet-ALPS">hublet alps</a></span><span class="role"><span class="rl">founder · lead ml engineer</span>built a <a href="https://github.com/vaibhav11123/Hublet-ALPS">multimodal rent-prediction system</a> for coworking and office space across 15 cities, combining xgboost with resnet-50 image features. about 0.80 r2, 15% lower mae and sub-50 ms p95 inference. supported by iit delhi and india's ministry of education; secured 10 signed lois and inr 250,000 in institutional funding.</span></span><span class="d">apr – dec 2025</span></li>
+        <li class="row"><span><span class="co"><a href="https://www.sinciitd.in/">sinc, iit delhi</a></span><span class="role"><span class="rl">co-overall coordinator · previously technical coordinator</span>lead a 50+ member team supporting 300+ startup founders. established partnerships with south park commons and entrepreneurs first.</span></span><span class="d">jun 2026 –</span></li>
+      </ol>
+    </section>
+
+    <section class="enter">
       <div class="label">projects</div>
       <ol class="plist">
 
@@ -335,7 +348,7 @@ html[data-view=agent] .agent-url::before{content:" "}
           <span class="idx">01</span>
           <div class="pbody">
             <div class="ph"><h3><a href="https://github.com/vaibhav11123/mcp-watchdog">mcp watchdog</a></h3><span class="when">2026</span></div>
-            <p class="px">an mcp server can fail without your editor noticing; the tools it gave you just stop answering. watchdog probes every server you've configured and shows their health in the status bar. when one breaks, its doctor walks you through the fix. 100+ developers use it. open vsx counts around 4,000 downloads.</p>
+            <p class="px">an mcp server can fail without your editor noticing; the tools it gave you just stop answering. watchdog probes every server you've configured and shows their health in the status bar. when one breaks, its doctor walks you through the fix. 100+ active developers run it, with 4,558 downloads on open vsx and 109 installs on the vs marketplace as of nov 2026.</p>
             <div class="step" id="wdstep">
               <div class="tabs"><button class="on" type="button" data-i="0">healthy</button><button type="button" data-i="1">search-api fails</button></div>
               <div class="shot"><img id="wdimg" src="assets/1-wd-seq-healthy.webp" width="1000" height="712" alt="MCP Watchdog overview in VS Code with all three servers healthy"></div>
@@ -396,7 +409,7 @@ html[data-view=agent] .agent-url::before{content:" "}
           <span class="idx">03</span>
           <div class="pbody">
             <div class="ph"><h3><a href="https://github.com/vaibhav11123/agentcogs">agentcogs</a></h3><span class="when">2026</span></div>
-            <p class="px">agentcogs shows an ai company what each of its customers costs. it tags model calls with a customer id, so spending, budgets and margin show up per account. it's a python sdk on pypi with 1,800+ downloads, and the live demo runs on fictional data.</p>
+            <p class="px">agentcogs shows an ai company what each of its customers costs. it tags model calls with a customer id, so spending, budgets and margin show up per account. it's a python sdk on pypi with 3,000+ downloads, and the live demo runs on fictional data.</p>
             <figure class="figcover" data-cover="d-agentcogs" title="details hold the live-demo screenshot"><div class="rc rc-ac"><div class="rc-sc"><picture><source media="(max-width:560px)" srcset="assets/acg-customers-m.jpg"><img src="assets/acg-customers.jpg" alt="AgentCOGS customer view of its demo workspace: per-customer AI cost, fee, margin bars and budget status" width="1500" height="1009"></picture></div><span class="rc-tag">live demo &middot; fictional sample data<span class="rc-sw"> &middot; middle columns trimmed</span></span></div></figure>
             <div class="pl">
               <a href="https://github.com/vaibhav11123/agentcogs">github ↗<span class="agent-only agent-url">https://github.com/vaibhav11123/agentcogs</span></a>
@@ -427,12 +440,11 @@ html[data-view=agent] .agent-url::before{content:" "}
 
       <ol class="also" style="margin-top:22px">
         <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/mcl431-circuits">sequence circuit</a></span><span class="role">yaml spec in, exam-style hydraulic / electropneumatic sheets out · iit delhi course</span></span><span class="d">2026</span></li>
-        <li class="row"><span><span class="co">rivrank</span><span class="role">ranking reaches in river networks with a directed graph model, scored on 252 held-out mekong queries and confirmed on ten more networks · b.tech research · private repo</span></span><span class="d">2026 –</span></li>
-        <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/Hublet-ALPS">hublet / disa</a></span><span class="role">real-estate price analytics: scraping, ml models, resnet-50 on listing photos, flask api + next.js</span></span><span class="d">2025 – 26</span></li>
+        <li class="row"><span><span class="co">rivrank</span><span class="role">ranking reaches in river networks with a directed graph model, scored on 252 mekong queries, then beat nearest-centroid ranking on 10 of 11 other networks · b.tech research · private repo</span></span><span class="d">2026 –</span></li>
+        <li class="row"><span><span class="co">wardyn</span><span class="role"><span class="rl">commissioned by a vc firm · private repo</span>llm governance control plane: policy enforcement, entitlements and token accounting. tamper-evident audit records are committed before the response, and it fails closed. wrote the 731 tests and the ci workflow.</span></span><span class="d">2026</span></li>
       </ol>
       <div class="filters"><button type="button" id="allbtn" aria-expanded="false">everything else +</button></div>
       <ol class="also" id="archive" hidden>
-        <li class="row"><span><span class="co">wardyn</span><span class="role">llm governance control plane · client project · private repo</span></span><span class="d">2026</span></li>
         <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/claude-knowledge-vault">claude knowledge vault</a></span><span class="role">turns claude.ai exports into an entity-linked obsidian vault</span></span><span class="d">2026</span></li>
         <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/eterna-meme-coin-aggregator">eterna</a></span><span class="role">real-time solana meme-coin aggregator, websocket under 200ms median · <a href="https://youtu.be/G21dH75YuZU">demo video</a></span></span><span class="d">2025</span></li>
         <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/coldemail-outreach-system">cold outreach system</a></span><span class="role">cold-email infrastructure with strict data normalization</span></span><span class="d">2026</span></li>
@@ -457,17 +469,7 @@ html[data-view=agent] .agent-url::before{content:" "}
       </ol>
     </section>
 
-    <section class="enter">
-      <div class="label">work</div>
-      <ol class="also" style="margin-top:12px">
-        <li class="row"><span><span class="co"><a href="https://claude.com/programs/campus">anthropic</a></span><span class="role">claude student ambassador · founded the <a href="https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1">claude builder club</a> at iit delhi · 3,000+ members</span></span><span class="d">feb 2026 –</span></li>
-        <li class="row"><span><span class="co"><a href="https://www.ey.com/en_in/careers/global-delivery-services">ey gds</a></span><span class="role">ai &amp; automation intern · ppo</span></span><span class="d">may – jul 2026</span></li>
-        <li class="row"><span><span class="co"><a href="https://www.hcltech.com/about-us">hcltech</a></span><span class="role">systems engineering intern</span></span><span class="d">oct – dec 2025</span></li>
-        <li class="row"><span><span class="co"><a href="https://linkedin.com/company/searchlook">searchlook</a></span><span class="role">software engineering intern</span></span><span class="d">aug – sep 2025</span></li>
-        <li class="row"><span><span class="co"><a href="https://github.com/vaibhav11123/Hublet-ALPS">hublet alps</a></span><span class="role">lead ml engineer, student pi</span></span><span class="d">apr – dec 2025</span></li>
-        <li class="row"><span><span class="co"><a href="https://www.sinciitd.in/">sinc, iit delhi</a></span><span class="role">co-overall coordinator</span></span><span class="d">jun 2026 –</span></li>
-      </ol>
-    </section>
+    
   </main>
   <section class="agent-doc" id="agent-doc" aria-label="plain-text version"><pre># Vaibhav Singh
 
@@ -483,26 +485,25 @@ html[data-view=agent] .agent-url::before{content:" "}
 
 ## What he can help with
 
-- Product and backend engineering (Python, TypeScript): shipped and maintained VS Code and PyPI packages with public users (MCP Watchdog, AgentCOGS), a Flask inference API and a Next.js front end (Hublet / DISA), a MongoDB-backed job queue (Searchlook), a real-time WebSocket aggregator (Eterna).
-- Applied AI and agent systems: a three-agent LangGraph RAG system over 35+ COBOL programs with RAGAS evaluation (EY GDS); per-customer AI cost and margin tracking from model-call usage (AgentCOGS); an LLM governance control plane with policy, entitlements and audit logging (Wardyn).
+- Product and backend engineering (Python, TypeScript): shipped and maintained VS Code and PyPI packages with public users (MCP Watchdog, AgentCOGS), a Flask inference API and a Next.js front end (Hublet ALPS), a MongoDB-backed job queue (Searchlook), a real-time WebSocket aggregator (Eterna).
+- Applied AI and agent systems: a three-agent LangGraph RAG system over 35+ COBOL programs with RAGAS evaluation (EY GDS); per-customer AI cost and margin tracking from model-call usage (AgentCOGS); an LLM governance control plane with policy, entitlements and tamper-evident audit logging (Wardyn).
 - Reliability, testing and developer tools: live probing of MCP servers with a verified-fix workflow and 182 unit tests (MCP Watchdog); incident investigation and automated diagnostics on Linux (HCLTech); a 731-test suite and CI for Wardyn.
 - ML and ML systems: a fused mixture-of-experts kernel in JAX Pallas on a TPU v5e with measured speedups; a from-scratch transformer and Chinchilla-style scaling sweeps in JAX; real-estate price models with ResNet-50 features; a graph ranking model over river networks (RivRank).
-- Data and pipelines: scraping, cleaning and ETL (Hublet / DISA, PG pipeline); Exa neural search plus Google Maps grid scraping; entity-linked knowledge graphs from chat exports.
-- Community, ownership and communication: founded the Claude Builder Club at IIT Delhi (500 at the first session, 3,000+ members now), first Claude Student Ambassador in Asia, co-overall coordinator at SINC IIT Delhi, writes essays on his blog, led a Ministry of Education-backed ML project as student PI.
+- Data and pipelines: scraping, cleaning and ETL (Hublet ALPS, PG pipeline); Exa neural search plus Google Maps grid scraping; entity-linked knowledge graphs from chat exports.
+- Community, ownership and communication: founded the Claude Builder Club at IIT Delhi (500 at the first session, 3,000+ members now), first Claude Student Ambassador in Asia, co-overall coordinator at SINC IIT Delhi, writes essays on his blog, led Hublet ALPS, his own startup project supported by India's Ministry of Education and IIT Delhi, as student PI.
 - Operations and industrial background: B.Tech in Production and Industrial Engineering; wrote YAML-to-drawing tooling for hydraulic and electropneumatic circuit sheets (Sequence Circuit) for an IIT Delhi course.
 
 ## Projects (featured)
 
-- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code / Cursor extension that independently probes every MCP server you approved each cycle (process state, transport, protocol negotiation, tool discovery, config, auth), shows health in the status bar and names the cause when one goes quiet while the editor still lists its tools. A doctor workflow gives host-specific fixes, verifies recovery ("Verified" on the Overview) and produces redacted incident reports. TypeScript, 182 unit tests, MIT licence, built and maintained by him (113 of the repo's contributions). Works in Cursor, Windsurf, VS Code and VSCodium. Published on Open VSX (https://open-vsx.org/extension/mcp-watchdog/mcp-watchdog) and the VS Code Marketplace. 100+ developers use it; around 4,000 downloads on Open VSX. The site shows one recorded session in two steps, healthy then search-api failing on test servers: it names the cause (the process closed the connection) and reports the editor's own session as unknown. Shows: shipping a developer tool to real users, reliability engineering, product positioning.
-- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): open-source Python SDK that tags model calls with a customer id so AI spend, budgets and contribution margin show up per account, so a B2B AI company can see which customers stop making money before the month ends. Captures usage from OpenAI and Anthropic client calls, prices them against a price book, enforces budget caps, and comes with a self-hosted dashboard. On PyPI (https://pypi.org/project/agentcogs/): 1,800+ downloads. Live demo (https://agentcogs.vercel.app/) runs on fictional sample data. The site has a labeled simulation (made-up costs, no real calls) of the budget check: enforcement is off by default; when on, run() raises CustomerBudgetExceededError before the call once spent plus a hold of the typical recent run cost reaches the budget. Shows: SDK design, unit economics, Python packaging and distribution.
+- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code / Cursor extension that independently probes every MCP server you approved each cycle (process state, transport, protocol negotiation, tool discovery, config, auth), shows health in the status bar and names the cause when one goes quiet while the editor still lists its tools. A doctor workflow gives host-specific fixes, verifies recovery ("Verified" on the Overview) and produces redacted incident reports. TypeScript, 182 unit tests, MIT licence, built and maintained by him (113 of the repo's contributions). Works in Cursor, Windsurf, VS Code and VSCodium. Published on Open VSX (https://open-vsx.org/extension/mcp-watchdog/mcp-watchdog) and the VS Code Marketplace. 109 installs on the VS Marketplace and 4,558 downloads on Open VSX as of Nov 2026. The site shows one recorded session in two steps, healthy then search-api failing on test servers: it names the cause (the process closed the connection) and reports the editor's own session as unknown. Shows: shipping a developer tool to real users, reliability engineering, product positioning.
+- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): open-source Python SDK that tags model calls with a customer id so AI spend, budgets and contribution margin show up per account, so a B2B AI company can see which customers stop making money before the month ends. Captures usage from OpenAI and Anthropic client calls, prices them against a price book, enforces budget caps, and comes with a self-hosted dashboard. On PyPI (https://pypi.org/project/agentcogs/): 3,000+ downloads. Live demo (https://agentcogs.vercel.app/) runs on fictional sample data. The site has a labeled simulation (made-up costs, no real calls) of the budget check: enforcement is off by default; when on, run() raises CustomerBudgetExceededError before the call once spent plus a hold of the typical recent run cost reaches the budget. Shows: SDK design, unit economics, Python packaging and distribution.
 - [JAX MoE kernel](https://github.com/vaibhav11123/jax-transformer-vlad): fused mixture-of-experts expert projections in JAX Pallas for a TPU v5e, written as part of Vlad Feinberg's frontier-lab roadmap. Fusing keeps the intermediate on-chip instead of round-tripping through HBM. Measured on TPU v5e, median of 50 runs: full forward 0.432 ms unfused vs 0.396 ms fused (1.09x); projection 0.400 ms vs 0.331 ms (1.21x). Recorded with jax 0.11.2 on a Colab TPU v5e (T=8192 tokens, E=256 experts, bf16, 10 warm-up runs, baseline jax.lax.ragged_dot); the repo's requirements.txt pins jax 0.10.2 for the training code, so the benchmark needs its own 0.11.2 environment. These timings alone do not explain why the saving differs between the two scopes; a profile is needed. To run: python -m moe_pallas.benchmark --kernel both --bt 32 --reuse 1 --figure. Uses synthetic expert assignments, not a learned router. The same repo has a from-scratch digit-addition transformer (about 10.6M parameters, JAX / Flax NNX / Optax, 100% exact match on 512 held-out sums) and Chinchilla-style scaling sweeps, all screen-recorded. Recorded walkthroughs: https://www.youtube.com/playlist?list=PLQHXISqfzAx8 and https://youtu.be/ji2_hHj-UI4 . Shows: accelerator programming, benchmarking discipline, learning in public.
-- Wardyn (private repository, client project): LLM governance control plane. He implemented entitlement filtering, policy configuration, session and token accounting, audit-before-response enforcement with HMAC hash-chained logs, and a CI workflow, with a 731-test suite. Shows: backend and security-minded design for enterprise AI.
-- RivRank (private repository, B.Tech research project): graph-based ranking over river networks. A directed MixHop ranking model, evaluated on 252 held-out Mekong queries across three seeds, with the recipe selected on two networks and held fixed for confirmation on the remaining ten. Shows: graph ML and careful evaluation.
-- Hublet / DISA ([repo](https://github.com/vaibhav11123/Hublet-ALPS), [live](https://hublet-alps.vercel.app)): end-to-end analytics for coworking and office rent prices across Indian cities: scraping (MagicBricks, MyHQ), model training, ResNet-50 features from listing photos, a Flask prediction API with model-drift monitoring, and a Next.js 14 + Firebase front end for users, sellers and admins. Built as Lead ML Engineer and Student PI of a Ministry of Education-backed project (Hublet ALPS): 10 signed letters of intent and about US$2,700 of institutional funding (DIC and IRD). Shows: ML to production, project leadership.
+- Wardyn (private repository, commissioned by a VC firm): LLM governance control plane. He implemented entitlement filtering, policy configuration, session and token accounting, audit-before-response enforcement with HMAC hash-chained, tamper-evident, fail-closed audit records, and a CI workflow, with a 731-test suite. Shows: backend and security-minded design for enterprise AI.
+- RivRank (private repository, B.Tech research project): graph-based ranking over river networks. A directed MixHop ranking model, evaluated on 252 Mekong queries across three seeds (mean MRR 0.918); a Mekong-trained checkpoint beat nearest-centroid ranking on 10 of 11 other networks after at most three fine-tuning epochs. Shows: graph ML and careful evaluation.
+- Hublet ALPS ([repo](https://github.com/vaibhav11123/Hublet-ALPS)): end-to-end analytics for coworking and office rent prices across Indian cities: scraping (MagicBricks, MyHQ), model training, ResNet-50 features from listing photos, a Flask prediction API with model-drift monitoring, and a Next.js 14 + Firebase front end for users, sellers and admins. His own startup project, supported by India's Ministry of Education and IIT Delhi (Hublet ALPS), built as Lead ML Engineer and Student PI: 10 signed letters of intent and INR 250,000 of institutional funding (DIC and IRD). Shows: ML to production, project leadership.
 
 ## Other projects
 
-- [Hublet / DISA](https://github.com/vaibhav11123/Hublet-ALPS): real-estate price analytics with scraping, ML models, ResNet-50 on listing photos, Flask API and Next.js. 2025 to 2026.
 - [Claude Knowledge Vault](https://github.com/vaibhav11123/claude-knowledge-vault): turns claude.ai exports into an entity-linked Obsidian vault. 2026.
 - [Eterna](https://github.com/vaibhav11123/eterna-meme-coin-aggregator): real-time Solana meme-coin aggregator, WebSocket under 200 ms median. Demo: https://youtu.be/G21dH75YuZU . 2025.
 - [Cold outreach system](https://github.com/vaibhav11123/coldemail-outreach-system): cold-email infrastructure with strict data normalization. 2026.
@@ -522,11 +523,12 @@ html[data-view=agent] .agent-url::before{content:" "}
 
 ## Experience
 
-- Anthropic, Claude Student Ambassador, Feb to Sep 2026. First Claude Student Ambassador in Asia. Founded and runs the Claude Builder Club at IIT Delhi.
+- Anthropic, Claude Student Ambassador, Feb to Sep 2026. First Claude Student Ambassador in Asia.
+- Claude Builder Club, IIT Delhi, founder, 2026 to present. First session drew 500 people; about 3,000 registered members; hackathon with 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes, part of a global hackathon across 78 universities and 12 countries.
 - EY GDS, AI and Automation Intern, May to Jul 2026 (pre-placement offer received). Built a three-agent LangGraph retrieval-augmented generation system over 35+ legacy COBOL programs with Azure OpenAI GPT-4o, text-embedding-3-large, FAISS and BM25; evaluated with RAGAS on 200+ queries; added JSONL execution tracing to debug retrieval and generation failures.
 - HCLTech, Systems Engineering Intern, Oct to Dec 2025. Enterprise infrastructure work: incident investigation with Linux monitoring and automated diagnostic checks.
 - Searchlook, Software Engineering Intern (distributed systems), Aug to Sep 2025. MongoDB-backed job queue, idempotent writes, dynamic proxy rotation.
-- Hublet ALPS, Lead ML Engineer and Student PI, Apr to Dec 2025. See Hublet / DISA above.
+- Hublet ALPS, Lead ML Engineer and Student PI, Apr to Dec 2025. Helped secure 10 signed letters of intent and INR 250,000 in institutional funding (DIC and IRD). See Hublet ALPS above.
 - SINC IIT Delhi, Co-Overall Coordinator, Jun 2026 to present.
 - Claude Builder Club, IIT Delhi, organizer, 2026 to present. First session drew 500 people; more than 3,000 members now. Write-up: https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1
 
