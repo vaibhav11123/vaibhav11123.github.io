@@ -6,8 +6,8 @@ Full text: https://vaibhav11123.github.io/llms-full.txt
 
 ## Projects
 
-- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code extension that monitors MCP servers and walks through fixes. 100+ developers; around 4,000 Open VSX downloads.
-- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): Python SDK for per-customer AI cost and margin. 1,800+ PyPI downloads. Demo runs on fictional data: https://agentcogs.vercel.app/
+- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code extension that monitors MCP servers and walks through fixes. 100+ active developers run it, with 4,558 downloads on Open VSX and 109 installs on the VS Marketplace as of Nov 2026.
+- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): Python SDK for per-customer AI cost and margin. 3,000+ PyPI downloads. Demo runs on fictional data: https://agentcogs.vercel.app/
 - [JAX MoE kernel](https://github.com/vaibhav11123/jax-transformer-vlad): fused MoE projections in Pallas on TPU v5e, 1.09x full forward and 1.21x projection vs unfused (median of 50 runs).
 
 ## What he can help with
