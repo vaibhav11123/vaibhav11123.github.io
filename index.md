@@ -3,6 +3,7 @@
 > Final-year B.Tech student in Production and Industrial Engineering at IIT Delhi (graduating May 2027), based in New Delhi, India. Builds software across tooling, ML and systems. Open to 2027 new-grad engineering roles.
 
 - Name: Vaibhav Singh
+- Status: current B.Tech student; this profile last updated 29 Nov 2026
 - Location: New Delhi, India (IST, UTC+5:30)
 - Education: B.Tech, Production and Industrial Engineering, IIT Delhi, expected May 2027
 - Looking for: new-grad engineering roles starting 2027
@@ -12,7 +13,7 @@
 
 ## What he can help with
 
-- Product and backend engineering (Python, TypeScript): shipped and maintained VS Code and PyPI packages with public users (MCP Watchdog, AgentCOGS), a Flask inference API and a Next.js front end (Hublet ALPS), a MongoDB-backed job queue (Searchlook), a real-time WebSocket aggregator (Eterna).
+- Product and backend engineering (Python, TypeScript): shipped and maintained a VS Code extension with public users (MCP Watchdog, 100+ active developers) and a published PyPI package (AgentCOGS), a Flask inference API and a Next.js front end (Hublet ALPS), a MongoDB-backed job queue (Searchlook), a real-time WebSocket aggregator (Eterna).
 - Applied AI and agent systems: a three-agent LangGraph RAG system over 35+ COBOL programs with RAGAS evaluation (EY GDS); per-customer AI cost and margin tracking from model-call usage (AgentCOGS); an LLM governance control plane with policy, entitlements and tamper-evident audit logging (Wardyn).
 - Reliability, testing and developer tools: live probing of MCP servers with a verified-fix workflow and 182 unit tests (MCP Watchdog); incident investigation and automated diagnostics on Linux (HCLTech); a 731-test suite and CI for Wardyn.
 - ML and ML systems: a fused mixture-of-experts kernel in JAX Pallas on a TPU v5e with measured speedups; a from-scratch transformer and Chinchilla-style scaling sweeps in JAX; real-estate price models with ResNet-50 features; a graph ranking model over river networks (RivRank).
@@ -21,6 +22,8 @@
 - Operations and industrial background: B.Tech in Production and Industrial Engineering; wrote YAML-to-drawing tooling for hydraulic and electropneumatic circuit sheets (Sequence Circuit) for an IIT Delhi course.
 
 ## Projects (featured)
+
+Provenance: Hublet ALPS is his own startup project; Wardyn was commissioned by a VC firm (private repository); RivRank is B.Tech research (private repository). Metrics are dated where a date is known.
 
 - [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code / Cursor extension that independently probes every MCP server you approved each cycle (process state, transport, protocol negotiation, tool discovery, config, auth), shows health in the status bar and names the cause when one goes quiet while the editor still lists its tools. A doctor workflow gives host-specific fixes, verifies recovery ("Verified" on the Overview) and produces redacted incident reports. TypeScript, 182 unit tests, MIT licence, built and maintained by him (113 of the repo's contributions). Works in Cursor, Windsurf, VS Code and VSCodium. Published on Open VSX (https://open-vsx.org/extension/mcp-watchdog/mcp-watchdog) and the VS Code Marketplace. 100+ active developers run it, with 4,558 downloads on Open VSX and 109 installs on the VS Marketplace as of Nov 2026. The site shows one recorded session in two steps, healthy then search-api failing on test servers: it names the cause (the process closed the connection) and reports the editor's own session as unknown. Shows: shipping a developer tool to real users, reliability engineering, product positioning.
 - [AgentCOGS](https://github.com/vaibhav11123/agentcogs): open-source Python SDK that tags model calls with a customer id so AI spend, budgets and contribution margin show up per account, so a B2B AI company can see which customers stop making money before the month ends. Captures usage from OpenAI and Anthropic client calls, prices them against a price book, enforces budget caps, and comes with a self-hosted dashboard. On PyPI (https://pypi.org/project/agentcogs/): 3,000+ downloads. Live demo (https://agentcogs.vercel.app/) runs on fictional sample data. The site has a labeled simulation (made-up costs, no real calls) of the budget check: enforcement is off by default; when on, run() raises CustomerBudgetExceededError before the call once spent plus a hold of the typical recent run cost reaches the budget. Shows: SDK design, unit economics, Python packaging and distribution.
@@ -43,21 +46,16 @@
 ## Writing
 
 - [A Machine Does Not Contain Its Future](https://vaibhav11123.github.io/a-machine-does-not-contain-its-future/): Hero of Alexandria's steam sphere, hindsight, and how we read AI capability. Nov 2026.
-
-## Community
-
-- Claude Builder Club, IIT Delhi: started by Vaibhav in 2026. First session drew 500 people; more than 3,000 members now. Write-up with photos: https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1
+- Quoted in Storyboard18 (press), Mar 10, 2026: "'Human intelligence is indispensable': India's tech graduates chase AI beyond traditional IT". Storyboard18 spoke to him about AI careers and his selection as an Anthropic student ambassador. https://www.storyboard18.com/how-it-works/human-intelligence-is-indispensable-indias-tech-graduates-chase-ai-beyond-traditional-it-ws-l-91657.htm
 
 ## Experience
 
-- Anthropic, Claude Student Ambassador, Feb to Sep 2026. First Claude Student Ambassador in Asia.
-- Claude Builder Club, IIT Delhi, founder, 2026 to present. First session drew 500 people; about 3,000 registered members; hackathon with 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes, part of a global hackathon across 78 universities and 12 countries.
-- EY GDS, AI and Automation Intern, May to Jul 2026 (pre-placement offer received). Built a three-agent LangGraph retrieval-augmented generation system over 35+ legacy COBOL programs with Azure OpenAI GPT-4o, text-embedding-3-large, FAISS and BM25; evaluated with RAGAS on 200+ queries; added JSONL execution tracing to debug retrieval and generation failures.
-- HCLTech, Systems Engineering Intern, Oct to Dec 2025. Enterprise infrastructure work: incident investigation with Linux monitoring and automated diagnostic checks.
-- Searchlook, Software Engineering Intern (distributed systems), Aug to Sep 2025. MongoDB-backed job queue, idempotent writes, dynamic proxy rotation.
-- Hublet ALPS, Lead ML Engineer and Student PI, Apr to Dec 2025. Helped secure 10 signed letters of intent and INR 250,000 in institutional funding (DIC and IRD). See Hublet ALPS above.
-- SINC IIT Delhi, Co-Overall Coordinator, Jun 2026 to present.
-- Claude Builder Club, IIT Delhi, organizer, 2026 to present. First session drew 500 people; more than 3,000 members now. Write-up: https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1
+- Anthropic Claude Student Ambassador (Feb to Sep 2026) and founder of the Claude Builder Club, IIT Delhi (2026 to present, club ongoing). First Claude Student Ambassador in Asia. The club's first session drew 500 people and it has about 3,000 registered members; its hackathon had 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes. The hackathon was part of a global hackathon across 78 universities and 12 countries; those two figures belong to the global event, not the club. Write-up: https://www.linkedin.com/posts/vaibhav-singh-vs23_what-the-last-few-weeks-building-claude-activity-7449841112854306816-1rH1
+- EY GDS, AI and Automation Intern, May to Jul 2026 (pre-placement offer received). Built a three-agent LangGraph retrieval-augmented generation system over 35+ legacy COBOL programs with Azure OpenAI GPT-4o, text-embedding-3-large, FAISS and BM25. Resolved five failure modes, raising the internal retrieval-confidence score from about 0.5 to above 0.75 across 200+ RAGAS-evaluated queries; added JSONL execution tracing to debug retrieval and generation failures.
+- HCLTech, Systems Engineering Intern, Oct to Dec 2025. Enterprise infrastructure work: incident investigation, Linux monitoring and automated diagnostic checks for recurring operational issues.
+- Searchlook, Software Engineering Intern (distributed systems), Aug to Sep 2025. Built a MongoDB-backed ingestion pipeline with idempotent writes and dynamic proxy rotation. In benchmark runs, job completion rose from 75% to 95% and ingestion throughput by 40%.
+- Hublet ALPS, founder and Lead ML Engineer (Student PI), Apr to Dec 2025. His own startup project, supported by India's Ministry of Education and IIT Delhi. A multimodal rent-prediction system for coworking and office space across 15 cities (XGBoost with ResNet-50 image features; about 0.80 R2, 15% lower MAE, sub-50 ms p95 inference). Secured 10 signed letters of intent and INR 250,000 in institutional funding (DIC and IRD). Details under Projects above.
+- SINC IIT Delhi, Co-Overall Coordinator (previously technical coordinator), Jun 2026 to present. Leads a 50+ member team supporting 300+ startup founders; established partnerships with South Park Commons and Entrepreneurs First.
 
 ## Skills (each tied to work above)
 
@@ -71,10 +69,11 @@
 
 - YC AI Startup School 2026 participant
 - Harvard HPAIR Asia Conference 2026 national delegate
-- JEE Advanced 2023, All India Rank 3,115
+- JEE 2023: JEE Main 99.77 percentile · JEE Advanced AIR 3,115 · out of 1.11 million candidates
 
 ## Photographs
 
+- [Mechanical pencil](https://vaibhav11123.github.io/mechanical-pencil/): an interactive four-bar linkage on graph paper. Turn the crank and a pencil draws a curve; drag the pivots to draw another.
 - [Photographs](https://vaibhav11123.github.io/photos/): his own photography, night streets and rain mostly.
 
 ## Links
