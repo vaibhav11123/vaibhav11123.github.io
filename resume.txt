@@ -8,7 +8,8 @@ JEE Advanced 2023: All India Rank 3,115
 
 EXPERIENCE
 Anthropic - Claude Student Ambassador | Feb 2026 - Sep 2026
-First Claude Student Ambassador in Asia; founded the IIT Delhi Claude Builder Club.
+First Claude Student Ambassador in Asia.
+Claude Builder Club, IIT Delhi - Founder | 2026 - present. About 3,000 registered members; first session drew 500; hackathon with 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes, part of a global hackathon across 78 universities and 12 countries.
 
 EY GDS - AI and Automation Intern | May 2026 - Jul 2026
 Three-agent LangGraph RAG system over 35+ legacy COBOL programs (Azure OpenAI, FAISS, BM25, RAGAS). Pre-placement offer received.
@@ -20,7 +21,7 @@ Searchlook - Software Engineering Intern, Distributed Systems | Aug 2025 - Sep 2
 MongoDB-backed job queue, idempotent writes, dynamic proxy rotation.
 
 Hublet ALPS - Lead ML Engineer and Student PI | Apr 2025 - Dec 2025
-Ministry of Education-backed ML project; Flask inference API with model-drift monitoring; 10 signed LOIs.
+Own startup project supported by India's Ministry of Education and IIT Delhi; Flask inference API with model-drift monitoring; 10 signed LOIs and INR 250,000 in institutional funding.
 
 SINC, IIT Delhi - Co-Overall Coordinator | Jun 2026 - present
 
@@ -28,7 +29,7 @@ PROJECTS
 MCP Watchdog - MCP reliability tooling | github.com/vaibhav11123/mcp-watchdog
 AgentCOGS - per-customer AI cost and margin tracking SDK | github.com/vaibhav11123/agentcogs | pypi.org/project/agentcogs
 JAX MoE kernel - fused MoE on TPU v5e | github.com/vaibhav11123/jax-transformer-vlad
-Wardyn - LLM governance control plane (client project, private)
+Wardyn - LLM governance control plane (commissioned by a VC firm, private)
 RivRank - graph-based river ranking, B.Tech research (private)
 
 SKILLS
