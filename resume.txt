@@ -26,7 +26,7 @@ Own startup project supported by India's Ministry of Education and IIT Delhi; Fl
 SINC, IIT Delhi - Co-Overall Coordinator | Jun 2026 - present
 
 PROJECTS
-MCP Watchdog - MCP reliability tooling | github.com/vaibhav11123/mcp-watchdog
+MCP Watchdog v0.6.1 - MCP reliability tooling, opt-in Catalog Guard, upstream reports openai/codex#66039 and anthropics/claude-code#114451 | github.com/vaibhav11123/mcp-watchdog
 AgentCOGS - per-customer AI cost and margin tracking SDK | github.com/vaibhav11123/agentcogs | pypi.org/project/agentcogs
 JAX MoE kernel - fused MoE on TPU v5e | github.com/vaibhav11123/jax-transformer-vlad
 Wardyn - LLM governance control plane (commissioned by a VC firm, private)
