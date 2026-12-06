@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaibhav Singh — an endless world</title>
+<title>Vaibhav Singh - an endless world</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#0b0620;font-family:Georgia,'Times New Roman',serif;color:#f5ead6}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0620;color:#f3e9d2;font-family:Georgia,'Times New Roman',serif}
   #c{position:fixed;inset:0;display:block}
-  .hud{position:fixed;left:28px;top:24px;z-index:5;pointer-events:none}
-  .hud h1{font-size:22px;letter-spacing:.12em;margin:0;font-weight:400;text-transform:uppercase}
-  .hud p{font-size:13px;opacity:.75;margin:6px 0 0;letter-spacing:.05em;font-style:italic}
+  .overlay{position:fixed;top:26px;left:30px;z-index:5;pointer-events:none}
+  .overlay h1{font-size:24px;letter-spacing:.22em;margin:0 0 6px;font-weight:600;text-transform:uppercase}
+  .overlay p{margin:0;font-size:13px;opacity:.8;font-style:italic;max-width:420px;line-height:1.5}
   .hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;text-transform:uppercase;opacity:.55;z-index:5;pointer-events:none;animation:pulse 3s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
   .vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,2,18,.75) 100%)}
@@ -27,14 +27,15 @@
   .term .lbl{color:#8a93a5}
   .term a{color:#98fb98;text-decoration:none}
   .term .cur{display:inline-block;width:7px;height:12px;background:#7ee8fa;vertical-align:-2px;animation:pulse 1.2s steps(1) infinite}
+  @media (max-width:760px){.term{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="vignette"></div>
-<div class="hud">
+<div class="overlay">
   <h1>Vaibhav Singh</h1>
-  <p>IIT Delhi '27 &middot; first Claude Student Ambassador in Asia &middot; EY Summer '26, pre-placement offer in hand</p>
+  <p>IIT Delhi '27. I build agent systems other engineers run: MCP Watchdog, AgentCOGS, a TPU MoE kernel. First Claude Student Ambassador in Asia.</p>
 </div>
 <div class="term">
   <div class="bar"><i></i><i></i><i></i></div>
@@ -48,135 +49,204 @@
     <span class="lbl">Mail:</span> <a href="mailto:vaibhavsinghiitd28@gmail.com">vaibhavsinghiitd28@gmail.com</a>
   </div>
 </div>
-<div class="hint">scroll to travel</div>
+<div class="hint">scroll to ride</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-const projects=[
- {t:"MCP Watchdog",s:"fault monitor for MCP servers",d:"100+ active developers run it in production",c:0xffb454},
- {t:"AgentCOGS",s:"cost accounting for LLM fleets",d:"budget admission control for multi-tenant workloads",c:0x7ee8fa},
- {t:"TPU MoE Kernel",s:"jax-transformer-vlad",d:"a mixture-of-experts kernel written against real TPU hardware",c:0xc792ea},
- {t:"Academic Studio",s:"research workflows over MCP",d:"listed on the official MCP Registry",c:0x98fb98},
- {t:"Hublet",s:"coworking analytics for India",d:"end-to-end rent pricing across Indian cities",c:0xff8fa3},
- {t:"MCL431 Circuits",s:"analog, by hand",d:"a full circuit-design course, built and measured",c:0xfdd835}
-];
-const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+// An endless riding world, built from Meng To's open-sourced skills:
+// endless-riding-parallax, scroll-fisheye-dolly-zoom, ride-particles-and-clouds
+// (github.com/MengTo/Skills). Single file, no build step.
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x140a33,0.016);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,600);
+const scene = new THREE.Scene();
 
-// sky: huge gradient dome
-const skyGeo=new THREE.SphereGeometry(500,32,32);
-const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{t:{value:0}},
- vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 vP;uniform float t;
-  void main(){float h=normalize(vP).y;
-   vec3 top=vec3(.04,.02,.13), mid=vec3(.35,.12,.42), low=vec3(.98,.55,.25);
-   vec3 col=h>.15?mix(mid,top,smoothstep(.15,.8,h)):mix(low,mid,smoothstep(-.25,.15,h));
-   float st=step(.997,fract(sin(dot(floor(vP.xz*4.+vP.y),vec2(12.9898,78.233)))*43758.5453))*smoothstep(.2,.6,h);
-   col+=st*(.6+.4*sin(t*2.+vP.x));
-   gl_FragColor=vec4(col,1.);}`});
-scene.add(new THREE.Mesh(skyGeo,skyMat));
-
-// stars
-{const g=new THREE.BufferGeometry(),n=900,p=new Float32Array(n*3);
- for(let i=0;i<n;i++){const r=420,th=Math.random()*Math.PI*2,ph=Math.random()*Math.PI*.5;
-  p[i*3]=r*Math.cos(th)*Math.cos(ph);p[i*3+1]=r*Math.sin(ph)*.9+20;p[i*3+2]=r*Math.sin(th)*Math.cos(ph);}
- g.setAttribute('position',new THREE.BufferAttribute(p,3));
- scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xfff2d8,size:1.6,fog:false,transparent:true,opacity:.8})));}
-
-// ground: soft glowing grid plane far below
-{const g=new THREE.PlaneGeometry(1200,1200,90,90);g.rotateX(-Math.PI/2);
- const m=new THREE.MeshBasicMaterial({color:0x2a1650,wireframe:true,transparent:true,opacity:.35});
- const mesh=new THREE.Mesh(g,m);mesh.position.y=-14;scene.add(mesh);}
-
-// clouds: soft billboard blobs
-const cloudTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');
- const gr=x.createRadialGradient(64,64,4,64,64,60);gr.addColorStop(0,'rgba(255,190,140,.85)');gr.addColorStop(.6,'rgba(200,120,190,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');
- x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(cv);})();
-const clouds=[];
-for(let i=0;i<70;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:.35+Math.random()*.35,depthWrite:false}));
- const s=20+Math.random()*46;sp.scale.set(s,s*.55,1);
- sp.position.set((Math.random()-.5)*260,-6+Math.random()*36,-Math.random()*420+40);
- sp.userData.v=.01+Math.random()*.03;clouds.push(sp);scene.add(sp);}
-
-// text panel texture
-function panelTex(title,sub,desc,accent){const cv=document.createElement('canvas');cv.width=1024;cv.height=640;const x=cv.getContext('2d');
- x.fillStyle='rgba(10,5,30,0.0)';x.fillRect(0,0,1024,640);
- x.strokeStyle='#'+accent.toString(16).padStart(6,'0');x.lineWidth=6;x.globalAlpha=.9;
- x.strokeRect(40,60,944,520);x.globalAlpha=1;
- x.fillStyle='#'+accent.toString(16).padStart(6,'0');x.fillRect(40,60,944,6);
- x.fillStyle='#f5ead6';x.font='64px Georgia';x.fillText(title,90,190);
- x.font='italic 40px Georgia';x.fillStyle='#e8d9ff';x.fillText(sub,90,270);
- x.font='34px Georgia';x.fillStyle='#cbb8e8';
- const words=desc.split(' ');let line='',y=360;
- for(const w of words){if(x.measureText(line+w).width>820){x.fillText(line,90,y);y+=50;line='';}line+=w+' ';}
- x.fillText(line,90,y);
- return new THREE.CanvasTexture(cv);}
-
-// portals: glowing ring + panel, spaced along -z, gentle sine offsets
-const portals=[];
-projects.forEach((p,i)=>{
- const grp=new THREE.Group();
- const ring=new THREE.Mesh(new THREE.TorusGeometry(7,.14,16,80),new THREE.MeshBasicMaterial({color:p.c,transparent:true}));
- ring.scale.y=1.25;grp.add(ring);
- const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,color:p.c,transparent:true,opacity:.5,depthWrite:false}));
- halo.scale.set(34,34,1);grp.add(halo);
- const panel=new THREE.Mesh(new THREE.PlaneGeometry(11,6.875),new THREE.MeshBasicMaterial({map:panelTex(p.t,p.s,p.d,p.c),transparent:true,side:THREE.DoubleSide}));
- panel.position.set(0,0,.2);grp.add(panel);
- grp.position.set(Math.sin(i*1.7)*9,Math.cos(i*1.2)*3.5,-70-i*80);
- grp.userData={halo:halo,panel:panel,ring:ring};
- scene.add(grp);portals.push(grp);
+// --- sky: dusk gradient dome + fog ---
+scene.fog = new THREE.Fog(0x2a1440, 60, 260);
+const skyGeo = new THREE.SphereGeometry(500, 24, 16);
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite:false, fog:false,
+  uniforms:{ topColor:{value:new THREE.Color(0x2a1440)},
+             midColor:{value:new THREE.Color(0x7a3a6e)},
+             botColor:{value:new THREE.Color(0xff9a5c)} },
+  vertexShader:`varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`varying vec3 vP; uniform vec3 topColor,midColor,botColor;
+    void main(){ float h=normalize(vP).y; vec3 c = h>0.12? mix(midColor,topColor,smoothstep(0.12,0.65,h)) : mix(botColor,midColor,smoothstep(-0.06,0.12,h));
+    gl_FragColor=vec4(c,1.); }`
 });
+scene.add(new THREE.Mesh(skyGeo, skyMat));
 
-// ambient floating shards
-const shards=[];
-for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.4+Math.random()*.9),
-  new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(.75+Math.random()*.15,.6,.7),transparent:true,opacity:.7}));
- m.position.set((Math.random()-.5)*200,(Math.random()-.5)*60+8,-Math.random()*520+30);
- m.userData={rs:(Math.random()-.5)*.02,fy:Math.random()*6.28};shards.push(m);scene.add(m);}
+// --- light ---
+const sun = new THREE.DirectionalLight(0xffc38a, 1.4);
+sun.position.set(-40, 26, -80);
+scene.add(sun, new THREE.AmbientLight(0x5a4a8a, 0.9));
 
-// scroll-driven forward flight, endless: camera holds at z=0, world wraps past it
-let target=0,cur=0;
-const SPACING=80,LOOP=projects.length*SPACING;
-function wrap(v,period){return ((v%period)+period)%period;}
-addEventListener('wheel',e=>{target+=e.deltaY*.045;},{passive:true});
-let touchY=null;
-addEventListener('touchstart',e=>touchY=e.touches[0].clientY,{passive:true});
-addEventListener('touchmove',e=>{if(touchY!==null){target+=(touchY-e.touches[0].clientY)*.06;touchY=e.touches[0].clientY;}},{passive:true});
+// --- camera ---
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 600);
+const baseFov = 60;
 
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();
+// --- endless riding parallax (skill 1): cumulative travel station; recycled instances; one landscape transform ---
+let travel = 0;          // cumulative station
+const SPEED = 9;         // units per second
+const ROAD_LEN = 240;    // recycled corridor length
+const landscape = new THREE.Group();  // castle + mountains parented here
+scene.add(landscape);
 
-const clock=new THREE.Clock();
-function tick(){
- const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- target+=dt*1.6; // idle drift: the world never stops
- cur+=(target-cur)*.06;
- camera.position.set(Math.sin(cur*.008)*2.2,Math.sin(t*.4)*.7+Math.sin(cur*.005)*1.5,0);
- portals.forEach((g,i)=>{
-   const z0=-70-i*SPACING;
-   g.position.z=wrap(z0+cur+LOOP/2,LOOP)-LOOP/2; // wraps passed portals far ahead again
-   g.rotation.z=Math.sin(t*.3+i)*.02;
-   const dz=g.position.z, f=Math.min(Math.max((-dz-4)/26,0),1); // fade out as it reaches/passes the camera
-   g.userData.halo.material.opacity=.5*f;
-   g.userData.panel.material.opacity=f;
-   g.userData.ring.material.opacity=.12+.88*f;
- });
- shards.forEach(s=>{if(s.userData.z0===undefined)s.userData.z0=s.position.z;
-   s.position.z=30-wrap(s.userData.z0+cur+260,520);
-   s.rotation.x+=s.userData.rs;s.rotation.y+=s.userData.rs*1.3;
-   s.position.y+=Math.sin(t+s.userData.fy)*.004;});
- clouds.forEach(c=>{if(c.userData.z0===undefined)c.userData.z0=c.position.z;
-   c.position.z=40-wrap(c.userData.z0+cur+230,460);
-   c.position.x+=c.userData.v;if(c.position.x>140)c.position.x=-140;});
- skyMat.uniforms.t.value=t;
- camera.rotation.z=Math.sin(cur*.006)*.03;
- camera.lookAt(camera.position.x*.4,camera.position.y*.6,-30);
- renderer.render(scene,camera);
- requestAnimationFrame(tick);
+// road: repeated segments that recycle ahead of the camera
+const roadMat = new THREE.MeshStandardMaterial({color:0x2b2140, roughness:1});
+const vergeMat = new THREE.MeshStandardMaterial({color:0x1c1430, roughness:1});
+const SEG = 12, NSEG = Math.ceil(ROAD_LEN/SEG);
+const roadSegs = [];
+for (let i=0;i<NSEG;i++){
+  const g = new THREE.Group();
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(6, SEG), roadMat);
+  road.rotation.x = -Math.PI/2; g.add(road);
+  const vergeL = new THREE.Mesh(new THREE.PlaneGeometry(30, SEG), vergeMat);
+  vergeL.rotation.x = -Math.PI/2; vergeL.position.x = -18; g.add(vergeL);
+  const vergeR = vergeL.clone(); vergeR.position.x = 18; g.add(vergeR);
+  // center dashes
+  const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 3), new THREE.MeshBasicMaterial({color:0xffd9a0}));
+  dash.rotation.x = -Math.PI/2; dash.position.y = 0.01; g.add(dash);
+  g.position.z = -i*SEG;
+  scene.add(g); roadSegs.push(g);
 }
-tick();
+
+// roadside plants: cones recycled with the corridor, stable seeds per cycle
+const treeMat = new THREE.MeshStandardMaterial({color:0x14324a, roughness:1});
+const treeMat2 = new THREE.MeshStandardMaterial({color:0x3a2a5e, roughness:1});
+const trees = [];
+function rand(seed){ const x = Math.sin(seed*127.1)*43758.5453; return x - Math.floor(x); }
+for (let i=0;i<70;i++){
+  const t = new THREE.Mesh(new THREE.ConeGeometry(0.8+rand(i)*1.4, 2+rand(i+99)*4, 6), i%2?treeMat:treeMat2);
+  t.userData = {seed:i, side: i%2? 1:-1, off: rand(i+7)*ROAD_LEN, x: 4.5+rand(i+13)*14, cycle: 0};
+  scene.add(t); trees.push(t);
+}
+
+// distant castle + mountains: parented to one landscape transform, slow screen speed
+const castleMat = new THREE.MeshStandardMaterial({color:0x6a5a9a, roughness:0.9, emissive:0x2a1a4a, emissiveIntensity:0.4});
+const castle = new THREE.Group();
+for (let i=0;i<5;i++){
+  const h = 14 + (i%3)*7;
+  const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.4-i*0.25, 3-i*0.25, h, 8), castleMat);
+  tower.position.set((i-2)*6.5, h/2, (i%2)*4);
+  castle.add(tower);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(3-i*0.25, 4, 8), new THREE.MeshStandardMaterial({color:0xd8578a, roughness:0.7, emissive:0x52172e, emissiveIntensity:0.5}));
+  roof.position.set((i-2)*6.5, h+2, (i%2)*4);
+  castle.add(roof);
+}
+castle.position.set(0, 0, -230);
+landscape.add(castle);
+const mtnMat = new THREE.MeshStandardMaterial({color:0x241a44, roughness:1});
+for (let i=0;i<9;i++){
+  const m = new THREE.Mesh(new THREE.ConeGeometry(30+rand(i+31)*26, 26+rand(i+47)*24, 5), mtnMat);
+  m.position.set(-160+i*40+rand(i)*20, 0, -250-rand(i+3)*40);
+  landscape.add(m);
+}
+
+// --- ride particles & clouds (skill 3): fixed instanced pool, bounded depth corridor, end fades ---
+const P_COUNT = innerWidth < 760 ? 425 : 920;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(P_COUNT*3);
+const pSeed = new Float32Array(P_COUNT*4); // seedZ, x, alt, phase
+for (let i=0;i<P_COUNT;i++){
+  pSeed[i*4]   = rand(i+201)*34;
+  pSeed[i*4+1] = (rand(i+301)-0.5)*26;
+  pSeed[i*4+2] = 0.3 + rand(i+401)*7;
+  pSeed[i*4+3] = rand(i+501)*Math.PI*2;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+const pMat = new THREE.PointsMaterial({color:0xffe8c0, size:0.14, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending});
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// clouds: layered translucent billboards drifting on wind, independent of road
+const cloudTex = (()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=128; const ctx=cv.getContext('2d');
+  const g=ctx.createRadialGradient(64,64,8,64,64,60); g.addColorStop(0,'rgba(255,235,220,0.55)'); g.addColorStop(1,'rgba(255,235,220,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,128,128); return new THREE.CanvasTexture(cv); })();
+const clouds = [];
+for (let i=0;i<14;i++){
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex, transparent:true, opacity:0.5+rand(i+61)*0.3, depthWrite:false}));
+  s.scale.set(60+rand(i)*70, 18+rand(i+9)*16, 1);
+  s.position.set((rand(i+71)-0.5)*400, 34+rand(i+81)*40, -140-rand(i+91)*160);
+  s.userData = {wind: 1.5+rand(i+17)*2};
+  scene.add(s); clouds.push(s);
+}
+
+// --- scroll-fisheye dolly zoom (skill 2): wheel widens the lens, subject stays framed ---
+let widthCtl = 0, widthTarget = 0;
+addEventListener('wheel', (e)=>{
+  widthTarget = Math.min(1, Math.max(0, widthTarget + e.deltaY*0.0007));
+  travelTarget += Math.max(0, e.deltaY) * 0.02;   // scroll to ride forward
+}, {passive:true});
+let travelTarget = 0;
+
+// finite vista drift (skill 1, item 4): closed camera-relative move, 140s period
+function vista(t){ const a = 2*Math.PI*(t%140)/140; return {x: 1.2*(1-Math.cos(a)), z: 12*Math.sin(a)}; }
+
+function resize(){ renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock();
+let elapsed = 0;
+function frame(){
+  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  elapsed += dt;
+
+  // ease travel and lens width toward targets (never accumulate camera error)
+  travelTarget += SPEED*dt;
+  travel += (travelTarget - travel) * Math.min(1, dt*3);
+  widthCtl += (widthTarget - widthCtl) * Math.min(1, dt*4);
+
+  // recycle road segments ahead of the camera
+  for (const g of roadSegs){
+    if (g.position.z + travel > SEG) g.position.z -= ROAD_LEN;
+  }
+  // recycle trees with stable seeds; change nothing at hidden boundary except side offset seed
+  for (const t of trees){
+    const u = t.userData;
+    let z = -((u.off + travel) % ROAD_LEN) + 10;
+    t.position.set(u.side*u.x, 0, z);
+    t.rotation.y = u.seed + Math.floor((u.off+travel)/ROAD_LEN);
+  }
+  // landscape parallax: the whole vista creeps with a fraction of travel
+  landscape.position.z = (travel*0.06) % 40;
+  castle.lookAt(camera.position.x, castle.position.y, camera.position.z);
+
+  // particles through a bounded 34-unit corridor (skill 3, item 2), follow slope, fade ends
+  const pos = pGeo.attributes.position.array;
+  for (let i=0;i<P_COUNT;i++){
+    const z = (((pSeed[i*4] + travel + Math.sin(elapsed*2+pSeed[i*4+3])) % 34) + 34) % 34 - 24;
+    pos[i*3]   = pSeed[i*4+1] + Math.sin(elapsed + pSeed[i*4+3])*0.4;
+    pos[i*3+1] = pSeed[i*4+2] + Math.sin(elapsed*1.7 + pSeed[i*4+3]*2)*0.3;
+    pos[i*3+2] = z;
+  }
+  pGeo.attributes.position.needsUpdate = true;
+  particles.position.z = -travel % 1; // fine motion between frames
+
+  // clouds drift on their own wind
+  for (const c of clouds){ c.position.x += c.userData.wind*dt; if (c.position.x > 240) c.position.x = -240; }
+
+  // camera: chase pose + vista drift + fisheye dolly zoom
+  const w = widthCtl;
+  const spread = 1 + 0.72*w;
+  const v = vista(elapsed);
+  const baseZ = 6, baseY = 2.6;
+  // divide subject-to-camera vector by spread (dolly in) while widening fov
+  camera.position.set(v.x, baseY/spread, baseZ/spread + v.z*0.15);
+  const curve = 0.30*w*w;
+  camera.fov = baseFov*spread*(1+curve);      // widened fov tangent with overscan
+  camera.lookAt(v.x*0.4, 1.6, -30);
+  camera.updateProjectionMatrix();
+
+  // gentle sun cycle tied to weather state (shared by sky and particles)
+  const dayPhase = (Math.sin(elapsed*0.02)+1)/2;
+  sun.intensity = 0.9 + dayPhase*0.8;
+  pMat.opacity = 0.5 + dayPhase*0.4;
+
+  renderer.render(scene, camera);
+}
+frame();
 </script>
 </body>
 </html>
