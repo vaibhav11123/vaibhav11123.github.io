@@ -92,13 +92,14 @@ function panelTex(title,sub,desc,accent){const cv=document.createElement('canvas
 const portals=[];
 projects.forEach((p,i)=>{
  const grp=new THREE.Group();
- const ring=new THREE.Mesh(new THREE.TorusGeometry(7,.14,16,80),new THREE.MeshBasicMaterial({color:p.c}));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(7,.14,16,80),new THREE.MeshBasicMaterial({color:p.c,transparent:true}));
  ring.scale.y=1.25;grp.add(ring);
  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,color:p.c,transparent:true,opacity:.5,depthWrite:false}));
  halo.scale.set(34,34,1);grp.add(halo);
  const panel=new THREE.Mesh(new THREE.PlaneGeometry(11,6.875),new THREE.MeshBasicMaterial({map:panelTex(p.t,p.s,p.d,p.c),transparent:true,side:THREE.DoubleSide}));
  panel.position.set(0,0,.2);grp.add(panel);
  grp.position.set(Math.sin(i*1.7)*9,Math.cos(i*1.2)*3.5,-70-i*80);
+ grp.userData={halo:halo,panel:panel,ring:ring};
  scene.add(grp);portals.push(grp);
 });
 
@@ -131,6 +132,10 @@ function tick(){
    const z0=-70-i*SPACING;
    g.position.z=wrap(z0+cur+LOOP/2,LOOP)-LOOP/2; // wraps passed portals far ahead again
    g.rotation.z=Math.sin(t*.3+i)*.02;
+   const dz=g.position.z, f=Math.min(Math.max((-dz-4)/26,0),1); // fade out as it reaches/passes the camera
+   g.userData.halo.material.opacity=.5*f;
+   g.userData.panel.material.opacity=f;
+   g.userData.ring.material.opacity=.12+.88*f;
  });
  shards.forEach(s=>{if(s.userData.z0===undefined)s.userData.z0=s.position.z;
    s.position.z=30-wrap(s.userData.z0+cur+260,520);
