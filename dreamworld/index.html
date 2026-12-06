@@ -93,7 +93,7 @@ const landscape = new THREE.Group();  // castle + mountains parented here
 scene.add(landscape);
 
 // road: repeated segments that recycle ahead of the camera
-const roadMat = new THREE.MeshStandardMaterial({color:0x2b2140, roughness:1});
+const roadMat = new THREE.MeshStandardMaterial({color:0x3a2d55, roughness:1});
 const vergeMat = new THREE.MeshStandardMaterial({color:0x1c1430, roughness:1});
 const SEG = 12, NSEG = Math.ceil(ROAD_LEN/SEG);
 const roadSegs = [];
@@ -123,6 +123,9 @@ for (let i=0;i<70;i++){
 }
 
 // distant castle + mountains: parented to one landscape transform, slow screen speed
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 700), new THREE.MeshStandardMaterial({color:0x160f28, roughness:1}));
+ground.rotation.x = -Math.PI/2; ground.position.set(0,-0.05,-260);
+scene.add(ground);
 const castleMat = new THREE.MeshStandardMaterial({color:0x6a5a9a, roughness:0.9, emissive:0x2a1a4a, emissiveIntensity:0.4});
 const castle = new THREE.Group();
 for (let i=0;i<5;i++){
@@ -155,7 +158,10 @@ for (let i=0;i<P_COUNT;i++){
   pSeed[i*4+3] = rand(i+501)*Math.PI*2;
 }
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
-const pMat = new THREE.PointsMaterial({color:0xffe8c0, size:0.14, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending});
+const pTex = (()=>{ const cv=document.createElement('canvas'); cv.width=cv.height=32; const ctx=cv.getContext('2d');
+  const g=ctx.createRadialGradient(16,16,1,16,16,15); g.addColorStop(0,'rgba(255,240,210,1)'); g.addColorStop(1,'rgba(255,240,210,0)');
+  ctx.fillStyle=g; ctx.fillRect(0,0,32,32); return new THREE.CanvasTexture(cv); })();
+const pMat = new THREE.PointsMaterial({map:pTex, color:0xffe8c0, size:0.09, transparent:true, opacity:0.7, depthWrite:false, blending:THREE.AdditiveBlending});
 const particles = new THREE.Points(pGeo, pMat);
 scene.add(particles);
 
