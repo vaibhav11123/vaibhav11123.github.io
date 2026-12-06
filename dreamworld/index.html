@@ -95,7 +95,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+renderer.toneMappingExposure=1.28;
 
 const scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0xd3e2f2, 0.0044);
@@ -103,8 +103,8 @@ scene.fog=new THREE.FogExp2(0xd3e2f2, 0.0044);
 const camera=new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 1200);
 
 /* lights: high summer sun */
-const sunDir=new THREE.Vector3(0.35,0.55,-0.75).normalize();
-const sun=new THREE.DirectionalLight(0xfff3e0, 2.6); sun.position.copy(sunDir).multiplyScalar(300); scene.add(sun);
+const sunDir=new THREE.Vector3(0.25,0.85,-0.4).normalize();
+const sun=new THREE.DirectionalLight(0xfff3e0, 3.1); sun.position.copy(sunDir).multiplyScalar(300); scene.add(sun);
 scene.add(new THREE.HemisphereLight(0xa8c9f0, 0x6a9448, 1.25));
 
 /* ============================= sky dome: gradient + billowy FBM clouds */
