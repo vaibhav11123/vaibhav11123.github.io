@@ -105,7 +105,7 @@ const camera=new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 1200);
 /* lights: high summer sun */
 const sunDir=new THREE.Vector3(0.35,0.55,-0.75).normalize();
 const sun=new THREE.DirectionalLight(0xfff3e0, 2.6); sun.position.copy(sunDir).multiplyScalar(300); scene.add(sun);
-scene.add(new THREE.HemisphereLight(0x9ec4ee, 0x4d7a3a, 0.9));
+scene.add(new THREE.HemisphereLight(0xa8c9f0, 0x6a9448, 1.25));
 
 /* ============================= sky dome: gradient + billowy FBM clouds */
 const skyMat=new THREE.ShaderMaterial({
@@ -192,7 +192,11 @@ function tower(r,h){ const g=new THREE.Group();
   return g; }
 {
   const base=box(46,10,26); base.position.y=0; castle.add(base);
-  const keep=box(22,34,18); keep.position.set(-4,20,0); castle.add(keep);
+  const keep=box(17,34,14); keep.position.set(-4,20,0); castle.add(keep);
+  for(let bx=-3;bx<=3;bx++){ const merlon=box(1.6,2.2,1.6); merlon.position.set(-4+bx*2.4,38,7); castle.add(merlon);
+    const m2=box(1.6,2.2,1.6); m2.position.set(-4+bx*2.4,38,-7); castle.add(m2); }
+  for(let bz=-2;bz<=2;bz++){ const m3=box(1.6,2.2,1.6); m3.position.set(-4+8,38,bz*2.6); castle.add(m3);
+    const m4=box(1.6,2.2,1.6); m4.position.set(-4-8,38,bz*2.6); castle.add(m4); }
   const keep2=box(10,20,9); keep2.position.set(13,12,4); castle.add(keep2);
   // grand arch: two pillars + half-torus
   const pl=box(5,26,6), pr=box(5,26,6); pl.position.set(-8,13,9.6); pr.position.set(4,13,9.6); castle.add(pl,pr);
