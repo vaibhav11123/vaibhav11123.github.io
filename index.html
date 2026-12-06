@@ -426,7 +426,7 @@ html[data-view=agent] .agent-url::before{content:" "}
           <span class="idx">03</span>
           <div class="pbody">
             <div class="ph"><h3><a href="https://github.com/vaibhav11123/agentcogs">agentcogs</a></h3><span class="when">2026</span></div>
-            <p class="px">agentcogs shows an ai company what each of its customers costs. it tags model calls with a customer id, so spending, budgets and margin show up per account. it's a python sdk on pypi with 3,000+ downloads, and the live demo runs on fictional data.</p>
+            <p class="px">agentcogs is fault-tolerant cost accounting and budget admission for multi-tenant ai products: it tags model calls with a customer id, so spend, budgets and margin show up per account. python sdk on pypi (v0.3.1, 3,000+ downloads); the live demo runs on fictional data.</p>
             <figure class="figcover" data-cover="d-agentcogs" title="details hold the live-demo screenshot"><div class="rc rc-ac"><div class="rc-sc"><picture><source media="(max-width:560px)" srcset="assets/acg-customers-m.jpg"><img src="assets/acg-customers.jpg" alt="AgentCOGS customer view of its demo workspace: per-customer AI cost, fee, margin bars and budget status" width="1500" height="1009"></picture></div><span class="rc-tag">live demo &middot; fictional sample data<span class="rc-sw"> &middot; middle columns trimmed</span></span></div></figure>
             <div class="pl">
               <a href="https://github.com/vaibhav11123/agentcogs">github ↗<span class="agent-only agent-url">https://github.com/vaibhav11123/agentcogs</span></a>
@@ -435,7 +435,7 @@ html[data-view=agent] .agent-url::before{content:" "}
               <button class="details-btn" data-details="d-agentcogs" type="button">try the $1 budget +</button>
             </div>
             <ul class="details" id="d-agentcogs">
-              <li>per-customer cost attribution, monthly budgets and contribution margin per account</li>
+              <li>run-scoped budget admission: caps hold through crashes, duplicates and redis loss (zero ledger discrepancy over 180,000 benchmarked requests)</li>
               <li>captures usage from openai and anthropic client calls, priced against a price book</li>
               <li>the live demo runs on fictional data; self-host for real customers</li>
               <li>public pypi counters include ci traffic</li>
