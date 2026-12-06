@@ -2,7 +2,7 @@
 
 > Final-year B.Tech student in Production and Industrial Engineering at IIT Delhi (graduating May 2027), New Delhi, India. Builds software across tooling, ML and systems. Open to 2027 new-grad engineering roles. Contact: vaibhavsinghiitd28@gmail.com
 
-Last updated: 29 Nov 2026. Full text: https://vaibhav11123.github.io/llms-full.txt
+Last updated: 7 Dec 2026. Full text: https://vaibhav11123.github.io/llms-full.txt
 
 ## Experience
 
@@ -15,7 +15,7 @@ Last updated: 29 Nov 2026. Full text: https://vaibhav11123.github.io/llms-full.t
 
 ## Projects
 
-- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code extension that monitors MCP servers and walks through fixes. 100+ active developers run it, with 4,558 downloads on Open VSX and 109 installs on the VS Marketplace as of Nov 2026.
+- [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code extension (v0.6.1) that monitors MCP servers and walks through fixes. Reproduced stale tool-catalog failures in Codex CLI 0.174.0 (openai/codex#66039) and Claude Code 2.1.337 (anthropics/claude-code#114451). 100+ active developers run it, with 4,698 downloads on Open VSX (7 Dec 2026) and 109 installs on the VS Marketplace (Nov 2026).
 - [AgentCOGS](https://github.com/vaibhav11123/agentcogs): Python SDK for per-customer AI cost and margin. 3,000+ PyPI downloads. Demo runs on fictional data: https://agentcogs.vercel.app/
 - [JAX MoE kernel](https://github.com/vaibhav11123/jax-transformer-vlad): fused MoE projections in Pallas on TPU v5e, 1.09x full forward and 1.21x projection vs unfused (median of 50 runs).
 
