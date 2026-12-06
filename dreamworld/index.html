@@ -13,6 +13,20 @@
   .hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25em;text-transform:uppercase;opacity:.55;z-index:5;pointer-events:none;animation:pulse 3s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
   .vignette{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,2,18,.75) 100%)}
+
+  .term{position:fixed;right:28px;bottom:24px;z-index:6;background:rgba(8,4,24,.88);border:1px solid rgba(255,180,84,.35);
+        border-radius:10px;padding:14px 16px 12px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+        font-size:12px;line-height:1.55;color:#d8e0e8;box-shadow:0 8px 40px rgba(0,0,0,.5);max-width:340px}
+  .term .bar{display:flex;gap:6px;margin-bottom:10px}
+  .term .bar i{width:9px;height:9px;border-radius:50%;display:block}
+  .term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+  .term .p{color:#7ee8fa}
+  .term .cmd{color:#f5ead6}
+  .term .box{border:1px solid rgba(126,232,250,.45);border-radius:6px;padding:8px 12px;margin-top:8px}
+  .term .box b{color:#ffb454;font-weight:600}
+  .term .lbl{color:#8a93a5}
+  .term a{color:#98fb98;text-decoration:none}
+  .term .cur{display:inline-block;width:7px;height:12px;background:#7ee8fa;vertical-align:-2px;animation:pulse 1.2s steps(1) infinite}
 </style>
 </head>
 <body>
@@ -21,6 +35,18 @@
 <div class="hud">
   <h1>Vaibhav Singh</h1>
   <p>IIT Delhi '27 &middot; first Claude Student Ambassador in Asia &middot; EY Summer '26, pre-placement offer in hand</p>
+</div>
+<div class="term">
+  <div class="bar"><i></i><i></i><i></i></div>
+  <div><span class="p">~ $</span> <span class="cmd">npx vaibhav</span><span class="cur"></span></div>
+  <div class="box">
+    <b>Vaibhav Singh</b><br>
+    <span class="lbl">School:</span> IIT Delhi '27, Production &amp; Industrial Eng<br>
+    <span class="lbl">Work:</span> MCP Watchdog &middot; AgentCOGS &middot; TPU MoE kernel<br>
+    <span class="lbl">Badge:</span> first Claude Student Ambassador in Asia<br>
+    <span class="lbl">GitHub:</span> <a href="https://github.com/vaibhav11123">github.com/vaibhav11123</a><br>
+    <span class="lbl">Mail:</span> <a href="mailto:vaibhavsinghiitd28@gmail.com">vaibhavsinghiitd28@gmail.com</a>
+  </div>
 </div>
 <div class="hint">scroll to travel</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
