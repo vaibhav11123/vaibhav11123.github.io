@@ -13,6 +13,13 @@
 - Status: current B.Tech student; this profile last updated 7 Dec 2026
 - Location: New Delhi, India (IST, UTC+5:30)
 - Education: B.Tech, Production and Industrial Engineering, IIT Delhi, expected May 2027
+
+> Final-year B.Tech student in Production and Industrial Engineering at IIT Delhi (graduating May 2027), based in New Delhi, India. Builds software across tooling, ML and systems. Open to 2027 new-grad engineering roles.
+
+- Name: Vaibhav Singh
+- Status: current B.Tech student; this profile last updated 7 Dec 2026
+- Location: New Delhi, India (IST, UTC+5:30)
+- Education: B.Tech, Production and Industrial Engineering, IIT Delhi, expected May 2027
 - Looking for: new-grad engineering roles starting 2027
 - Contact: vaibhavsinghiitd28@gmail.com, +91 81304 43870
 - Resume (PDF): https://vaibhav11123.github.io/assets/resume.pdf
