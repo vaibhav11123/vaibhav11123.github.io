@@ -156,7 +156,7 @@ const tMesh=new THREE.Mesh(tGeo, new THREE.MeshLambertMaterial({vertexColors:tru
 scene.add(tMesh);
 
 const grassA=new THREE.Color(0x69a03c), grassB=new THREE.Color(0x3f7a26), dry=new THREE.Color(0x9aa851);
-const roadC=new THREE.Color(0x2e2c33), edgeC=new THREE.Color(0x6f6a5e), flower=new THREE.Color(0xf5e06a);
+const roadC=new THREE.Color(0x5d5145), roadC2=new THREE.Color(0x4a4037), edgeC=new THREE.Color(0x7d7458), flower=new THREE.Color(0xf5e06a);
 function updateTerrain(travel){
   const half=TD/2;
   for(let i=0;i<tPos.count;i++){
@@ -168,11 +168,17 @@ function updateTerrain(travel){
     const n=fbm(wx*0.11+3.7, wz*0.11, 3);
     let c=grassA.clone().lerp(grassB, THREE.MathUtils.clamp(n*0.5+0.5,0,1));
     if(n>0.34) c.lerp(dry,(n-0.34)*1.6);
-    if(fbm(wx*0.5, wz*0.5, 2)>0.62 && d>ROAD_W+0.8) c.lerp(flower,0.55);   // flower flecks
-    if(d<ROAD_W+0.35){
-      const k=THREE.MathUtils.clamp((ROAD_W+0.35-d)/0.35,0,1);
-      c.lerp(edgeC,Math.min(k*1.4,1)*0.85);
-      if(d<ROAD_W) c.lerp(roadC,0.97);
+    if(fbm(wx*0.5, wz*0.5, 2)>0.58 && d>ROAD_W+1.2) c.lerp(flower,0.6);   // flower flecks
+    const tuft=fbm(wx*1.7+11, wz*1.7, 2); if(tuft>0.25) c.lerp(grassB, Math.min((tuft-0.25)*1.2,0.5));
+    if(d<ROAD_W+1.3){
+      const k=THREE.MathUtils.clamp((ROAD_W+1.3-d)/1.3,0,1);
+      const kk=k*k*(3-2*k);
+      c.lerp(edgeC,Math.min(kk*1.5,1)*0.8);
+      if(d<ROAD_W){
+        const rut=fbm(wz*0.35, d*2.0, 2);                       // wheel ruts / dirt noise along road
+        const rc=roadC.clone().lerp(roadC2, THREE.MathUtils.clamp(rut+0.5,0,1));
+        c.lerp(rc, 0.35+0.65*kk);
+      }
     }
     const shade=THREE.MathUtils.clamp(0.9+h*0.03,0.82,1.02);
     tCol[i*3]=c.r*shade; tCol[i*3+1]=c.g*shade; tCol[i*3+2]=c.b*shade;
@@ -221,17 +227,22 @@ for(let i=0;i<7;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:mis
   mists.push(m); castle.add(m); }
 
 /* ============================= rocky mountain faces */
-const rockM=new THREE.MeshLambertMaterial({color:0x9aa0ab, flatShading:true});
+const rockTints=[0xaab0bc,0x9aa0ab,0xb8bcc4,0x8f96a3];
+const snowM=new THREE.MeshLambertMaterial({color:0xf4f7fa, flatShading:true});
 const rocks=new THREE.Group();
-for(let i=0;i<14;i++){
-  const r=new THREE.Mesh(new THREE.IcosahedronGeometry(6+Math.random()*11,0),rockM);
-  r.position.set(36+Math.random()*30, 1+Math.random()*5, -60+i*23+Math.random()*8);
+function addRock(x,y,z,rad){
+  const m=new THREE.MeshLambertMaterial({color:rockTints[(Math.random()*rockTints.length)|0], flatShading:true, emissive:0x2e3238});
+  const r=new THREE.Mesh(new THREE.IcosahedronGeometry(rad,0),m);
+  r.position.set(x,y,z);
   r.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
-  r.scale.y=1.3+Math.random(); r.userData.z=r.position.z; rocks.add(r);
-  const r2=new THREE.Mesh(new THREE.IcosahedronGeometry(6+Math.random()*10,0),rockM);
-  r2.position.set(-44-Math.random()*30, 0+Math.random()*4, -60+i*23+Math.random()*8);
-  r2.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
-  r2.scale.y=1.2+Math.random(); r2.userData.z=r2.position.z; rocks.add(r2);
+  r.scale.y=1.2+Math.random()*0.9; r.userData.z=z; rocks.add(r);
+  if(rad>9){ const cap=new THREE.Mesh(new THREE.ConeGeometry(rad*0.42,rad*0.5,7),snowM);
+    cap.position.set(x, y+rad*r.scale.y*0.72, z); cap.userData.z=z; cap.userData.snow=true; rocks.add(cap); }
+  return r;
+}
+for(let i=0;i<14;i++){
+  addRock(36+Math.random()*30, 1+Math.random()*5, -60+i*23+Math.random()*8, 6+Math.random()*11);
+  addRock(-44-Math.random()*30, 0+Math.random()*4, -60+i*23+Math.random()*8, 6+Math.random()*10);
 }
 scene.add(rocks);
 
@@ -246,6 +257,18 @@ function makeTree(){ const g=new THREE.Group();
   for(let k=0;k<3;k++){ const c=new THREE.Mesh(new THREE.ConeGeometry(1.05-k*.24,1.5,7),lm); c.position.y=1.35+k*.85; g.add(c); }
   g.scale.setScalar(0.8+Math.random()*0.9); return g; }
 for(let i=0;i<90;i++){ const t=makeTree(); scene.add(t); trees.push({o:t, z:Math.random()*140, side:Math.random()<.5?-1:1, off:8+Math.random()*26, ph:Math.random()*7}); }
+
+/* ============================= bushes (instanced blobs) */
+const BUSH=90;
+const bushGeo=new THREE.IcosahedronGeometry(0.55,1); bushGeo.scale(1,0.62,1);
+const bushMat=new THREE.MeshLambertMaterial({color:0xffffff});
+const bushes=new THREE.InstancedMesh(bushGeo,bushMat,BUSH);
+const bSeed=new Float32Array(BUSH*3);
+{ const bc=new THREE.Color();
+  for(let i=0;i<BUSH;i++){ bSeed[i*3]=(Math.random()<.5?-1:1)*(3.2+Math.random()*14); bSeed[i*3+1]=Math.random()*60; bSeed[i*3+2]=.6+Math.random()*1.6;
+    bc.set(0x4a8a2e).lerp(new THREE.Color(0x6aa83a),Math.random()); bushes.setColorAt(i,bc); } }
+bushes.instanceColor.needsUpdate=true;
+scene.add(bushes);
 
 /* ============================= grass blades (instanced, wrap corridor) */
 const GRASS=1900;
@@ -297,6 +320,12 @@ const postMat=new THREE.ShaderMaterial({
     }`
 });
 postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),postMat));
+
+/* valley mist bands */
+const valleyMist=[];
+for(let i=0;i<5;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:mistTex,color:0xe8f0f8,transparent:true,opacity:.16,depthWrite:false}));
+  m.scale.set(70+Math.random()*50,16+Math.random()*10,1); scene.add(m);
+  valleyMist.push({o:m, z:Math.random()*140, x:(Math.random()*2-1)*20, y:3+Math.random()*5, ph:Math.random()*7}); }
 
 /* ============================= ride loop */
 let frameNo=0, travel=0, speed=7.5, boost=0, fish=0.22, fishT=0.22, last=performance.now();
@@ -358,6 +387,17 @@ function frame(now){
   }
   grass.instanceMatrix.needsUpdate=true;
 
+  // bushes
+  for(let i=0;i<BUSH;i++){
+    const sz=((bSeed[i*3+1]+travel)%60+60)%60;
+    const wz=travel+sz-6;
+    const x=roadCenter(wz)+bSeed[i*3];
+    dummy.position.set(x, terrainH(x,wz)+0.1*bSeed[i*3+2], wz);
+    dummy.rotation.set(0,bSeed[i*3+1],0);
+    dummy.scale.setScalar(bSeed[i*3+2]); dummy.updateMatrix(); bushes.setMatrixAt(i,dummy.matrix);
+  }
+  bushes.instanceMatrix.needsUpdate=true;
+
   // particles: corridor wrap (skill: z=mod(seed+travel+flutter,34)-24)
   for(let i=0;i<PART;i++){
     const fl=Math.sin(t*1.4+pSeed[i*5+3])*.4;
@@ -374,6 +414,10 @@ function frame(now){
 
   skyMat.uniforms.uTime.value=t;
   for(let i=0;i<mists.length;i++){ mists[i].position.x+=Math.sin(t*.1+i)*.02; }
+  for(const vm of valleyMist){
+    const z=((vm.z - travel)%140+140)%140;
+    vm.o.position.set(vm.x+Math.sin(t*.08+vm.ph)*6, vm.y, travel+z);
+  }
 
   // post: fisheye barrel (skill: curve=0.30 w^2, sample c+d(1+curve r2)/(1+curve))
   postMat.uniforms.uCurve.value=0.30*fish*fish+0.045*fish;
