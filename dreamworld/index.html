@@ -148,11 +148,11 @@ const skyMat=new THREE.ShaderMaterial({
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(900,32,24), skyMat));
 
 /* ============================= terrain (camera-following, noise-resampled) */
-const TW=120, TD=320, SX=130, SZ=190;
+const TW=120, TD=320, SX=110, SZ=170;
 const tGeo=new THREE.PlaneGeometry(TW,TD,SX,SZ); tGeo.rotateX(-Math.PI/2);
 const tPos=tGeo.attributes.position;
 const tCol=new Float32Array(tPos.count*3); tGeo.setAttribute('color', new THREE.BufferAttribute(tCol,3));
-const tMesh=new THREE.Mesh(tGeo, new THREE.MeshBasicMaterial({vertexColors:true}));
+const tMesh=new THREE.Mesh(tGeo, new THREE.MeshLambertMaterial({vertexColors:true}));
 scene.add(tMesh);
 
 const grassA=new THREE.Color(0x69a03c), grassB=new THREE.Color(0x3f7a26), dry=new THREE.Color(0x9aa851);
@@ -177,7 +177,7 @@ function updateTerrain(travel){
     const shade=THREE.MathUtils.clamp(0.9+h*0.03,0.82,1.02);
     tCol[i*3]=c.r*shade; tCol[i*3+1]=c.g*shade; tCol[i*3+2]=c.b*shade;
   }
-  tPos.needsUpdate=true; tGeo.attributes.color.needsUpdate=true;
+  tPos.needsUpdate=true; tGeo.attributes.color.needsUpdate=true; tGeo.computeVertexNormals();
   tMesh.position.z=travel+half-8; tMesh.position.x=0;
 }
 
@@ -219,6 +219,21 @@ for(let i=0;i<7;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:mis
   m.scale.set(90+Math.random()*70,34+Math.random()*22,1);
   m.position.set(-40+Math.random()*90,6+Math.random()*22,-10+Math.random()*10);
   mists.push(m); castle.add(m); }
+
+/* ============================= rocky mountain faces */
+const rockM=new THREE.MeshLambertMaterial({color:0x8a8d94, flatShading:true});
+const rocks=new THREE.Group();
+for(let i=0;i<14;i++){
+  const r=new THREE.Mesh(new THREE.IcosahedronGeometry(8+Math.random()*14,0),rockM);
+  r.position.set(28+Math.random()*26, 2+Math.random()*6, -60+i*23+Math.random()*8);
+  r.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+  r.scale.y=1.3+Math.random(); r.userData.z=r.position.z; rocks.add(r);
+  const r2=new THREE.Mesh(new THREE.IcosahedronGeometry(7+Math.random()*12,0),rockM);
+  r2.position.set(-34-Math.random()*26, 1+Math.random()*5, -60+i*23+Math.random()*8);
+  r2.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+  r2.scale.y=1.2+Math.random(); r2.userData.z=r2.position.z; rocks.add(r2);
+}
+scene.add(rocks);
 
 /* ============================= roadside trees */
 const trees=[];
@@ -318,6 +333,10 @@ function frame(now){
   castle.position.set(1.2*(1-Math.cos(a))*8-8, -1, cz+205+10*Math.sin(a));
   castle.rotation.y=Math.sin(a)*0.06;
 
+  for(const rk of rocks.children){
+    const rz=((rk.userData.z - travel)%320+320)%320 - 60;
+    rk.position.z=travel+rz;
+  }
   // trees along the road
   for(const tr of trees){
     let z=(tr.z + 0)%140; z=((z - (travel%140))+140)%140;     // wrap
