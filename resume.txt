@@ -16,9 +16,6 @@ About 3,000 registered members. Co-organised a hackathon with 300+ participants,
 EY GDS, AI and Automation Intern, May 2026 to July 2026. Pre-placement offer received
 Built a three-agent LangGraph Retrieval-Augmented Generation system over 35+ legacy COBOL programs (Azure OpenAI GPT-4o, text-embedding-3-large, FAISS, BM25) with Reciprocal Rank Fusion and confidence gating; addressed five failure modes, raising internal retrieval confidence from 0.45 to 0.55 to above 0.75 in a RAGAS evaluation over 200+ queries, with JSONL tracing; benchmarked Dense, BM25, RRF and HyDE.
 
-Wardyn, LLM governance control plane (private repository), 2026
-Owned the control plane: dispatch, entitlements and authorization, policy, session state, token accounting. Audit-before-response with HMAC hash-chained records; fails closed if the audit record cannot be committed; 731 tests, CI workflow.
-
 HCLTech, Systems Engineering Intern, October 2025 to December 2025
 Multi-tenant Linux environments: incident debugging with monitoring and diagnostics; automated recurring checks.
 
@@ -33,6 +30,9 @@ Own live probe of each approved Model Context Protocol server across stdio, Stre
 AgentCOGS, Python, PyPI v0.3.1, 3,371 downloads, November 2026 to present
 Fault-tolerant cost accounting and budget admission for multi-tenant LLM workloads: per-customer spend and AI margin in integer micro-USD, run-scoped budget holds in Postgres rebuilt into Redis after loss, on-disk outbox written before delivery, replay settling the original month; 106 backend tests, Docker E2E in CI.
 Published accounting benchmark: 180,000 requests over 5 seeds, 2 tenants, 20% replay: zero ledger discrepancy where a naive add over-bills 20.00%; 391.5 req/s at 10 clients; 15.5 s crash recovery with active writers; duplicates stored once.
+
+Wardyn, LLM governance control plane, client project (private repository), 2026
+Owned the control plane: dispatch, entitlements and authorization, policy, session state, token accounting. Audit-before-response with HMAC hash-chained records; fails closed if the audit record cannot be committed; 731 tests, CI workflow.
 
 Fused Mixture-of-Experts Kernel and JAX Transformer, JAX, Pallas, TPU v5e, 2026
 Fused up-projection, ReLU and down-projection into one Pallas kernel against a two-call jax.lax.ragged_dot baseline, so the T x H intermediate is never written to high-bandwidth memory (T=8,192 tokens, 256 experts): 1.21x projection speedup and 1.09x full-forward speedup, median of 50 runs.
