@@ -1,36 +1,66 @@
 VAIBHAV SINGH
-ML systems and AI infrastructure
-New Delhi, India | +91 81304 43870 | vaibhavsinghiitd28@gmail.com | linkedin.com/in/vaibhav-singh-vs23 | github.com/vaibhav11123
+New Delhi, India (Indian citizen) | 8130443870 | vaibhavsinghiitd28@gmail.com
+linkedin.com/in/vaibhav-singh-vs23 | vaibhav11123.github.io | github.com/vaibhav11123
 
 EDUCATION
-Indian Institute of Technology Delhi (IIT Delhi) - B.Tech, Production and Industrial Engineering, expected May 2027
-JEE Advanced 2023: All India Rank 3,115
+Indian Institute of Technology Delhi, August 2023 to Expected May 2027
+B.Tech, Production and Industrial Engineering. Coursework: Data Structures and Algorithms, OS, DBMS
+CGPA: 8.3/10 (GPA 3.6/4)
+JEE Advanced 2023: AIR 3,115 | JEE Main 2023: 99.77 percentile
 
 EXPERIENCE
-Anthropic - Claude Student Ambassador | Feb 2026 - Sep 2026
-First Claude Student Ambassador in Asia.
-Claude Builder Club, IIT Delhi - Founder | 2026 - present. About 3,000 registered members; first session drew 500; hackathon with 300+ participants, 83 submissions and INR 2.15 lakh+ in prizes, part of a global hackathon across 78 universities and 12 countries.
+Anthropic, Claude Student Ambassador (first in Asia), 2026
+Founder, Claude Builder Club, IIT Delhi
+About 3,000 registered members. Co-organised a hackathon with 300+ participants, 83 submissions, INR 2.15 lakh+ in prizes, part of the CBC Spring 2026 Global Hackathon (78 universities).
 
-EY GDS - AI and Automation Intern | May 2026 - Jul 2026
-Three-agent LangGraph RAG system over 35+ legacy COBOL programs (Azure OpenAI, FAISS, BM25, RAGAS). Pre-placement offer received.
+EY GDS, AI and Automation Intern, May 2026 to July 2026. Pre-placement offer received
+Built a three-agent LangGraph Retrieval-Augmented Generation system over 35+ legacy COBOL programs (Azure OpenAI GPT-4o, text-embedding-3-large, FAISS, BM25) with Reciprocal Rank Fusion and confidence gating; addressed five failure modes, raising internal retrieval confidence from 0.45 to 0.55 to above 0.75 in a RAGAS evaluation over 200+ queries, with JSONL tracing; benchmarked Dense, BM25, RRF and HyDE.
 
-HCLTech - Systems Engineering Intern | Oct 2025 - Dec 2025
-Enterprise infrastructure: incident investigation with Linux monitoring, automated diagnostic checks.
+Wardyn, LLM governance control plane (private repository), 2026
+Owned the control plane: dispatch, entitlements and authorization, policy, session state, token accounting. Audit-before-response with HMAC hash-chained records; fails closed if the audit record cannot be committed; 731 tests, CI workflow.
 
-Searchlook - Software Engineering Intern, Distributed Systems | Aug 2025 - Sep 2025
-MongoDB-backed job queue, idempotent writes, dynamic proxy rotation.
+HCLTech, Systems Engineering Intern, October 2025 to December 2025
+Multi-tenant Linux environments: incident debugging with monitoring and diagnostics; automated recurring checks.
 
-Hublet ALPS - Lead ML Engineer and Student PI | Apr 2025 - Dec 2025
-Own startup project supported by India's Ministry of Education and IIT Delhi; Flask inference API with model-drift monitoring; 10 signed LOIs and INR 250,000 in institutional funding.
-
-SINC, IIT Delhi - Co-Overall Coordinator | Jun 2026 - present
+Searchlook, Software Engineering Intern (Distributed Systems), August 2025 to September 2025
+In benchmark runs, raised successful job completion from 75% to 95% and ingestion throughput by 40% by redesigning the pipeline around a MongoDB-backed job queue, idempotent writes and dynamic proxy rotation.
 
 PROJECTS
-MCP Watchdog v0.6.1 - MCP reliability tooling, opt-in Catalog Guard, upstream reports openai/codex#66039 and anthropics/claude-code#114451 | github.com/vaibhav11123/mcp-watchdog
-AgentCOGS - per-customer AI cost and margin tracking SDK | github.com/vaibhav11123/agentcogs | pypi.org/project/agentcogs
-JAX MoE kernel - fused MoE on TPU v5e | github.com/vaibhav11123/jax-transformer-vlad
-Wardyn - LLM governance control plane (commissioned by a VC firm, private)
-RivRank - graph-based river ranking, B.Tech research (private)
+MCP Watchdog, TypeScript, VS Code / Cursor extension, May 2026 to present
+Reliability tool with 100+ active developers; 4,698 Open VSX downloads (7 December 2026); 414 tests, v0.6.1.
+Own live probe of each approved Model Context Protocol server across stdio, Streamable HTTP and SSE; doctor workflow with host-specific fixes and redacted incident reports. v0.6.1 adds an opt-in, reversible Catalog Guard; reproduced stale tool-catalog failures in Codex CLI 0.174.0 and Claude Code 2.1.337, filed upstream (openai/codex#66039, anthropics/claude-code#114451).
 
-SKILLS
-Python, TypeScript, C++, JavaScript, SQL; JAX, Flax NNX, Pallas, PyTorch, CUDA, Triton; distributed systems, Docker, MongoDB, PostgreSQL; LangGraph, RAG, FAISS, BM25, RAGAS, XGBoost, GitHub Actions
+AgentCOGS, Python, PyPI v0.3.1, 3,371 downloads, November 2026 to present
+Fault-tolerant cost accounting and budget admission for multi-tenant LLM workloads: per-customer spend and AI margin in integer micro-USD, run-scoped budget holds in Postgres rebuilt into Redis after loss, on-disk outbox written before delivery, replay settling the original month; 106 backend tests, Docker E2E in CI.
+Published accounting benchmark: 180,000 requests over 5 seeds, 2 tenants, 20% replay: zero ledger discrepancy where a naive add over-bills 20.00%; 391.5 req/s at 10 clients; 15.5 s crash recovery with active writers; duplicates stored once.
+
+Fused Mixture-of-Experts Kernel and JAX Transformer, JAX, Pallas, TPU v5e, 2026
+Fused up-projection, ReLU and down-projection into one Pallas kernel against a two-call jax.lax.ragged_dot baseline, so the T x H intermediate is never written to high-bandwidth memory (T=8,192 tokens, 256 experts): 1.21x projection speedup and 1.09x full-forward speedup, median of 50 runs.
+Built a 10.6M-parameter decoder-only Transformer from scratch (6 layers, 6 heads, d=384; 100% exact match on 512 held-out digit-addition examples, 0.0006 validation loss), with shape and MoE-correctness tests and Chinchilla-style IsoFLOP scaling sweeps.
+
+RivRank, graph-based river ranking, PyTorch, directed MixHop, 2026 to present
+B.Tech research project, with Profs. Shaurya Shriyam and Sudipan Saha
+Listwise directed-MixHop ranking of the true next downstream reach against 50 frozen hard negatives across 10 HydroRIVERS upstream crops (about 2,500 reaches each): mean reciprocal rank 0.918 (sd 0.022) on 252 Mekong queries over three seeds (seed 42: 0.945); beats the nearest-centroid baseline on 10/10 HydroRIVERS crops.
+Few-shot transfer from a Mekong checkpoint beats nearest-centroid on 9/9 held-out targets; dual-head link detection 0.990 AUC; manuscript in preparation (Journal of Hydrology).
+
+LEADERSHIP AND ENTREPRENEURSHIP
+Lead ML Engineer and Student Principal Investigator, Hublet ALPS, April 2025 to December 2025
+Ministry of Education, Government of India project. Mentor: Prof. Arpan Kumar Kar, IIT Delhi
+Owned an end-to-end machine learning pricing pipeline over 9,000+ property listings across 15 cities, 120+ engineered features (including ResNet-50 image features): XGBoost at about 0.80 R2, 15% lower MAE than baseline. Flask inference API under 50 ms p95; drift monitoring. Helped secure 10 signed letters of intent and INR 250K (USD 2,700) in DIC and IRD funding.
+
+Co-Overall Coordinator, Startup Incubation and Innovation Cell, IIT Delhi, June 2026 to present
+Technical Coordinator from July 2025; lead 50+ members supporting 300+ founders; South Park Commons, Entrepreneurs First.
+
+AWARDS AND SELECTIONS
+HPAIR Harvard Conference (HCONF) 2027, Cambridge, Massachusetts: Accepted Delegate, February 2027
+HPAIR Asia Conference 2026, Hanoi: National Delegate, only full-scholarship delegate from India, 2026
+Y Combinator AI Startup School 2026: top 5% of about 30,000 founders, 2026
+
+TECHNICAL SKILLS
+Languages: Python, TypeScript, C++, JavaScript, Java, Go, Ruby, Scala, Rust, SQL, React, Node.js, TensorFlow.
+Backend: REST APIs, gRPC, GraphQL, FastAPI, Django, Kafka, distributed systems, concurrency, queues, system design.
+Cloud and DevOps: AWS, GCP, Kubernetes, Docker, Terraform, Linux, CI/CD, GitHub Actions.
+Observability and Security: Datadog, Prometheus, Grafana, IAM, observability.
+ML Systems: JAX, Flax NNX, Optax, Pallas, Mosaic, PyTorch, CUDA, Triton, Nsight, XGBoost, prompt engineering, fine-tuning.
+Data and Search: MongoDB, PostgreSQL, Redis, Elasticsearch, Spark, FAISS, BM25, LangGraph, RAG, RAGAS.
+Practices: object-oriented programming, code review, pytest, testing, performance profiling, benchmarking, full-stack, Agile.
