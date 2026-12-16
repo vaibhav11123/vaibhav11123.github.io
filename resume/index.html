@@ -45,7 +45,7 @@ footer{margin-top:80px;border-top:1px solid var(--border);padding:22px 0 34px;fo
   </header>
   <main>
     <h1>resume</h1>
-    <p class="sub">ml systems and ai infrastructure. final-year b.tech, production &amp; industrial engineering, iit delhi, graduating may 2027.</p>
+    <p class="sub">ml systems and reliability engineering. final-year b.tech, production &amp; industrial engineering, iit delhi, graduating may 2027. cgpa 8.3/10 (gpa 3.6/4).</p>
     <div class="contact">
       <a href="mailto:vaibhavsinghiitd28@gmail.com">vaibhavsinghiitd28@gmail.com</a>
       <a href="tel:+9181304443870">+91 81304 43870</a>
@@ -56,39 +56,52 @@ footer{margin-top:80px;border-top:1px solid var(--border);padding:22px 0 34px;fo
 
     <section>
       <div class="label">experience</div>
-      <div class="item"><div class="ihead"><span class="it">anthropic<span class="r">claude student ambassador</span></span><span class="d">feb – sep 2026</span></div>
-        <p class="p">first claude student ambassador in asia. founded the iit delhi claude builder club; co-organised a campus hackathon and technical sessions on agentic coding.</p></div>
+      <div class="item"><div class="ihead"><span class="it">anthropic<span class="r">claude student ambassador, first in asia</span></span><span class="d">2026</span></div>
+        <p class="p">founder of the iit delhi claude builder club: about 3,000 registered members, co-organised a hackathon with 300+ participants, 83 submissions and inr 2.15 lakh+ in prizes, part of the cbc spring 2026 global hackathon across 78 universities.</p></div>
       <div class="item"><div class="ihead"><span class="it">ey gds<span class="r">ai &amp; automation intern</span></span><span class="d">may – jul 2026</span></div>
-        <p class="p">built a three-agent langgraph rag system over 35+ legacy cobol programs with azure openai, faiss and bm25; evaluated with ragas. received a pre-placement offer.</p></div>
+        <p class="p">three-agent langgraph rag system over 35+ legacy cobol programs (azure openai gpt-4o, faiss, bm25) with reciprocal rank fusion and confidence gating; raised retrieval confidence from 0.45–0.55 to above 0.75 in a ragas evaluation over 200+ queries. pre-placement offer received.</p></div>
+      <div class="item"><div class="ihead"><span class="it">wardyn<span class="r">llm governance control plane, private</span></span><span class="d">2026</span></div>
+        <p class="p">owned dispatch, entitlements, policy, session state and token accounting. audit-before-response with hmac hash-chained records, fails closed if the audit record cannot be committed; 731 tests and the ci workflow.</p></div>
       <div class="item"><div class="ihead"><span class="it">hcltech<span class="r">systems engineering intern</span></span><span class="d">oct – dec 2025</span></div>
-        <p class="p">enterprise infrastructure division. investigated infrastructure incidents with linux monitoring and automated recurring diagnostic checks.</p></div>
+        <p class="p">multi-tenant linux environments: incident debugging with monitoring and diagnostics, and automated recurring checks.</p></div>
       <div class="item"><div class="ihead"><span class="it">searchlook<span class="r">software engineering intern, distributed systems</span></span><span class="d">aug – sep 2025</span></div>
-        <p class="p">mongodb-backed job queue with idempotent writes and dynamic proxy rotation; raised job completion and ingestion throughput in benchmark runs.</p></div>
-      <div class="item"><div class="ihead"><span class="it">hublet alps<span class="r">lead ml engineer, student pi</span></span><span class="d">apr – dec 2025</span></div>
-        <p class="p">ministry of education-backed ml project. led ml over 9,000+ property listings, shipped a flask inference api with model-drift monitoring, and helped secure 10 signed letters of intent.</p></div>
-      <div class="item"><div class="ihead"><span class="it">sinc, iit delhi<span class="r">co-overall coordinator</span></span><span class="d">jun 2026 – present</span></div>
-        <p class="p">lead a 50+ member team supporting 300+ startup founders.</p></div>
+        <p class="p">raised successful job completion from 75% to 95% and ingestion throughput by 40% in benchmark runs, by redesigning the pipeline around a mongodb-backed job queue, idempotent writes and dynamic proxy rotation.</p></div>
     </section>
 
     <section>
       <div class="label">projects</div>
-      <div class="item"><div class="ihead"><span class="it"><a href="https://github.com/vaibhav11123/mcp-watchdog">mcp watchdog</a><span class="r">mcp reliability tooling</span></span><span class="d">2026</span></div>
-        <p class="p">vs code extension monitoring mcp servers: parallel probes, structured doctor workflow, redacted incident reports. published on open vsx and the vs marketplace.</p></div>
-      <div class="item"><div class="ihead"><span class="it"><a href="https://github.com/vaibhav11123/agentcogs">agentcogs</a><span class="r">llm saas unit economics</span></span><span class="d">2026</span></div>
-        <p class="p">fault-tolerant cost accounting and budget admission for multi-tenant llm workloads. pypi v0.3.1; zero ledger discrepancy across 180,000 benchmarked requests.</p></div>
+      <div class="item"><div class="ihead"><span class="it"><a href="https://github.com/vaibhav11123/mcp-watchdog">mcp watchdog</a><span class="r">mcp reliability tooling</span></span><span class="d">may 2026 – present</span></div>
+        <p class="p">100+ active developers, 4,698 open vsx downloads, 414 tests, v0.6.1. live probe of each approved mcp server across stdio, streamable http and sse, with a doctor workflow and redacted incident reports; reproduced stale tool-catalog failures in codex cli 0.174.0 and claude code 2.1.337 and filed them upstream.</p></div>
+      <div class="item"><div class="ihead"><span class="it"><a href="https://github.com/vaibhav11123/agentcogs">agentcogs</a><span class="r">llm saas unit economics</span></span><span class="d">nov 2026 – present</span></div>
+        <p class="p">fault-tolerant cost accounting and budget admission for multi-tenant llm workloads. pypi v0.3.1, 3,371 downloads, 106 backend tests. published benchmark: 180,000 requests over 5 seeds, zero ledger discrepancy where a naive add over-bills 20.00%, 391.5 req/s at 10 clients, 15.5 s crash recovery.</p></div>
       <div class="item"><div class="ihead"><span class="it"><a href="https://github.com/vaibhav11123/jax-transformer-vlad">jax moe kernel</a><span class="r">accelerator work</span></span><span class="d">2026</span></div>
-        <p class="p">fused mixture-of-experts expert projections in pallas mosaic on tpu v5e; from-scratch transformer and chinchilla-style isoflop sweeps.</p></div>
+        <p class="p">fused up-projection, relu and down-projection into one pallas kernel so the t×h intermediate never reaches hbm: 1.21x projection speedup and 1.09x full-forward speedup, median of 50 runs. also a 10.6m-parameter decoder-only transformer from scratch with chinchilla-style isoflop sweeps.</p></div>
+      <div class="item"><div class="ihead"><span class="it">rivrank<span class="r">graph-based river ranking, b.tech research</span></span><span class="d">2026 – present</span></div>
+        <p class="p">listwise directed-mixhop ranking against 50 frozen hard negatives across 10 hydrorivers crops: mean reciprocal rank 0.918 on 252 mekong queries over three seeds; beats the nearest-centroid baseline on 10/10 crops. manuscript in preparation.</p></div>
     </section>
 
     <section>
       <div class="label">education</div>
       <div class="item"><div class="ihead"><span class="it">iit delhi<span class="r">b.tech, production &amp; industrial engineering</span></span><span class="d">2023 – 2027</span></div>
-        <p class="p">jee advanced 2023, all india rank 3,115.</p></div>
+        <p class="p">cgpa 8.3/10 (gpa 3.6/4). jee advanced 2023, all india rank 3,115; jee main 2023, 99.77 percentile.</p></div>
+    </section>
+
+    <section>
+      <div class="label">leadership</div>
+      <div class="item"><div class="ihead"><span class="it">hublet alps<span class="r">lead ml engineer, student pi</span></span><span class="d">apr – dec 2025</span></div>
+        <p class="p">ministry of education project with prof. arpan kumar kar: ml pricing pipeline over 9,000+ listings across 15 cities, xgboost at about 0.80 r2 and 15% lower mae than baseline, flask api under 50 ms p95; 10 signed letters of intent and inr 250k in funding.</p></div>
+      <div class="item"><div class="ihead"><span class="it">sinc, iit delhi<span class="r">co-overall coordinator</span></span><span class="d">jun 2026 – present</span></div>
+        <p class="p">lead a 50+ member team supporting 300+ startup founders.</p></div>
+    </section>
+
+    <section>
+      <div class="label">awards</div>
+      <div class="item"><p class="p">hpair harvard conference 2027, cambridge: accepted delegate · hpair asia conference 2026, hanoi: national delegate, only full-scholarship delegate from india · y combinator ai startup school 2026: top 5% of about 30,000 founders</p></div>
     </section>
 
     <section>
       <div class="label">skills</div>
-      <p class="p" style="margin-top:18px">python, typescript, c++, javascript, sql · jax, flax nnx, pallas, pytorch, cuda, triton · distributed systems, docker, mongodb, postgresql · langgraph, rag, faiss, bm25, ragas, xgboost, github actions</p>
+      <p class="p" style="margin-top:18px">python, typescript, c++, javascript, java, go, rust, sql · jax, flax nnx, pallas, pytorch, cuda, triton · distributed systems, docker, kubernetes, terraform, aws, gcp, linux, github actions · mongodb, postgresql, redis, elasticsearch, faiss, bm25 · langgraph, rag, ragas, xgboost</p>
     </section>
   </main>
   <footer><span>vaibhav singh © 2026</span></footer>
