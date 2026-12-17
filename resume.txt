@@ -25,7 +25,7 @@ In benchmark runs, raised successful job completion from 75% to 95% and ingestio
 PROJECTS
 MCP Watchdog, TypeScript, VS Code / Cursor extension, May 2026 to present
 Reliability tool with 100+ active developers; 4,698 Open VSX downloads (7 December 2026); 414 tests, v0.6.1.
-Own live probe of each approved Model Context Protocol server across stdio, Streamable HTTP and SSE; doctor workflow with host-specific fixes and redacted incident reports. v0.6.1 adds an opt-in, reversible Catalog Guard; reproduced stale tool-catalog failures in Codex CLI 0.174.0 and Claude Code 2.1.337, filed upstream (openai/codex#66039, anthropics/claude-code#114451).
+Own live probe of each approved Model Context Protocol server across stdio, Streamable HTTP and SSE; doctor workflow with host-specific fixes and redacted incident reports. v0.6.1 adds an opt-in, reversible Catalog Guard; reproduced stale tool-catalog failures in Codex CLI 0.174.0 and Claude Code 2.1.337, filed upstream (openai/codex#66039, anthropics/claude-code#114451), the Claude Code case fixed in 2.1.347.
 
 AgentCOGS, Python, PyPI v0.3.1, 3,371 downloads, November 2026 to present
 Fault-tolerant cost accounting and budget admission for multi-tenant LLM workloads: per-customer spend and AI margin in integer micro-USD, run-scoped budget holds in Postgres rebuilt into Redis after loss, on-disk outbox written before delivery, replay settling the original month; 106 backend tests, Docker E2E in CI.
