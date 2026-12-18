@@ -16,7 +16,7 @@ Last updated: 7 Dec 2026. Full text: https://vaibhav11123.github.io/llms-full.tx
 ## Projects
 
 - [MCP Watchdog](https://github.com/vaibhav11123/mcp-watchdog): VS Code extension (v0.6.1) that monitors MCP servers and walks through fixes. Reproduced stale tool-catalog failures in Codex CLI 0.174.0 (openai/codex#66039) and Claude Code 2.1.337 (anthropics/claude-code#114451). 100+ active developers run it, with 4,698 downloads on Open VSX (7 Dec 2026) and 109 installs on the VS Marketplace (Nov 2026).
-- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): Python SDK for per-customer AI cost and margin. 3,000+ PyPI downloads. Demo runs on fictional data: https://agentcogs.vercel.app/
+- [AgentCOGS](https://github.com/vaibhav11123/agentcogs): Python SDK for per-customer AI cost and margin. 5,500+ PyPI downloads, December 2026. Demo runs on fictional data: https://agentcogs.vercel.app/
 - [JAX MoE kernel](https://github.com/vaibhav11123/jax-transformer-vlad): fused MoE projections in Pallas on TPU v5e, 1.09x full forward and 1.21x projection vs unfused (median of 50 runs).
 
 ## What he can help with
@@ -37,3 +37,4 @@ Product and backend engineering, applied AI and agent systems, reliability and d
 - [Photographs](https://vaibhav11123.github.io/photos/)
 - [GitHub](https://github.com/vaibhav11123)
 - [LinkedIn](https://www.linkedin.com/in/vaibhav-singh-vs23/)
+
